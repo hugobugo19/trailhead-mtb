@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>路线地图 · TrailHead MTB</title>
+<meta name="description" content="TrailHead 深圳山地车径 GPX 路线地图，使用 Leaflet 展示全部 12 条路线轨迹。" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';" />
+<style>
+  :root{--bg:#0b1220;--panel:rgba(15,23,42,.94);--line:rgba(148,163,184,.2);--text:#e8eefc;--muted:#94a3b8;--accent:#22c55e}
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);overflow:hidden}
+  #map{position:absolute;inset:0;background:#0f172a}
+  .panel{position:absolute;z-index:1000;top:14px;left:14px;width:340px;max-height:calc(100% - 28px);background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.45);backdrop-filter:blur(12px);display:flex;flex-direction:column;overflow:hidden}
+  .head{padding:16px 16px 12px;border-bottom:1px solid var(--line)}
+  .head h1{margin:0;font-size:17px;letter-spacing:.3px}
+  .head p{margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.55}
+  .head a{color:#86efac;text-decoration:none}
+  .filters{display:flex;gap:6px;flex-wrap:wrap;padding:12px 16px 4px}
+  .filters button{cursor:pointer;font-size:12px;color:var(--muted);background:rgba(148,163,184,.08);border:1px solid var(--line);border-radius:999px;padding:5px 11px;transition:.15s}
+  .filters button:hover{color:var(--text)}
+  .filters button.on{background:rgba(34,197,94,.16);border-color:var(--accent);color:#86efac}
+  .list{overflow-y:auto;padding:10px 10px 14px}
+  .item{display:block;width:100%;text-align:left;cursor:pointer;background:transparent;border:1px solid transparent;border-radius:12px;padding:9px 10px;color:inherit;transition:.15s}
+  .item:hover,.item.active{background:rgba(148,163,184,.09);border-color:var(--line)}
+  .item .row{display:flex;align-items:center;gap:8px}
+  .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+  .item b{font-size:13.5px;font-weight:600;flex:1}
+  .item small{color:var(--muted);font-size:11.5px}
+  .item .meta{margin:5px 0 0 17px;font-size:11.5px;color:var(--muted)}
+  .item .dl{display:inline-block;margin:6px 0 0 17px;font-size:11.5px;color:#86efac;text-decoration:none;border-bottom:1px dashed rgba(134,239,172,.5)}
+  .legend{position:absolute;z-index:1000;right:14px;bottom:26px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-size:12px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+  .legend div{display:flex;align-items:center;gap:7px;margin:3px 0}
+  .legend i{display:inline-block;width:12px;height:4px;border-radius:2px}
+  .note{position:absolute;z-index:1000;left:14px;bottom:26px;background:var(--panel);border:1px solid rgba(245,158,11,.45);color:#fcd34d;border-radius:12px;padding:9px 13px;font-size:11.5px;max-width:330px}
+  .leaflet-container{font-family:inherit}
+  .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#131c31;color:var(--text);border:1px solid var(--line)}
+  .leaflet-popup-content{margin:12px 14px;font-size:13px;line-height:1.6}
+  .leaflet-popup-content b{font-size:14px}
+  .leaflet-popup-content a{color:#86efac}
+  .leaflet-control-attribution{background:rgba(15,23,42,.82)!important;color:#94a3b8!important}
+  .leaflet-control-attribution a{color:#86efac!important}
+  @media (max-width:640px){
+    .panel{top:10px;left:10px;right:10px;width:auto;max-height:52%}
+    .legend{right:10px;bottom:16px}
+    .note{display:none}
+  }
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<div class="panel">
+  <div class="head">
+    <h1>山地车径 · 路线地图</h1>
+    <p>使用 Leaflet 展示 24 条 GPX 路线（深圳 12 + 加拿大/美国 12）。点击列表定位，点击轨迹查看详情。<br /><a href="./#/discover">← 返回 TrailHead 社区</a></p>
+  </div>
+  <div class="filters" id="filters">
+    <button class="on" data-k="all">全部</button>
+    <button data-k="beginner">入门</button>
+    <button data-k="intermediate">进阶</button>
+    <button data-k="advanced">高级</button>
+    <button data-k="expert">专家</button>
+  </div>
+  <div class="list" id="list"></div>
+</div>
+
+<div class="legend">
+  <div><i style="background:#22c55e"></i>入门</div>
+  <div><i style="background:#f59e0b"></i>进阶</div>
+  <div><i style="background:#ef4444"></i>高级</div>
+  <div><i style="background:#7c3aed"></i>专家</div>
+</div>
+<div class="note">轨迹为依据公开路线资料生成的示意线路，非实测 GPS 记录，仅供规划参考。</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';document.head.appendChild(s);"></script>
+<script>
+(function(){
+  var booted = false;
+  var map, layerGroup, layers = [], allItems = [], filterKey = 'all';
+  var COLORS = {beginner:'#22c55e', intermediate:'#f59e0b', advanced:'#ef4444', expert:'#7c3aed'};
+  var LABELS = {beginner:'入门', intermediate:'进阶', advanced:'高级', expert:'专家'};
+
+  function boot(){
+    if (typeof L === 'undefined') { setTimeout(boot, 120); return; }
+    if (booted) return;
+    booted = true;
+    init();
+  }
+
+  function init(){
+    map = L.map('map', {zoomControl:true, scrollWheelZoom:true}).setView([35,-105], 3);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom:18,
+      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors | Leaflet'
+    }).addTo(map);
+    L.control.scale({imperial:false}).addTo(map);
+    layerGroup = L.layerGroup().addTo(map);
+    load();
+  }
+
+  function load(){
+    Promise.all([
+      fetch('./gpx/tracks.json', {cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('tracks '+r.status); return r.json(); }),
+      fetch('./trails-shenzhen.json', {cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('meta '+r.status); return r.json(); }),
+      fetch('./trails-north-america.json', {cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('meta-na '+r.status); return r.json(); })
+    ]).then(function(arr){
+      var meta = {};
+      arr[1].forEach(function(t){ meta[t.id] = t; });
+      arr[2].forEach(function(t){ meta[t.id] = t; });
+      allItems = arr[0].map(function(t){
+        var m = meta[t.id] || {};
+        return {
+          id:t.id, name:t.name, gpxUrl:t.gpxUrl,
+          km:t.distanceKm, ele:t.elevationM,
+          area:m.area || '', diff:m.difficulty || 'intermediate',
+          tags:m.tags || [], pts:t.points || []
+        };
+      });
+      draw();
+    }).catch(function(e){
+      document.getElementById('list').innerHTML = '<div style="padding:14px;color:#f87171;font-size:13px">路线数据加载失败：'+(e && e.message || e)+'</div>';
+    });
+  }
+
+  function visible(t){ return filterKey === 'all' || t.diff === filterKey; }
+
+  function draw(){
+    layerGroup.clearLayers();
+    layers = [];
+    var listEl = document.getElementById('list');
+    listEl.innerHTML = '';
+    var bounds = [];
+
+    allItems.forEach(function(t){
+      var color = COLORS[t.diff] || COLORS.intermediate;
+      var latlngs = t.pts.map(function(p){ return [p.lat, p.lng]; });
+      if (!latlngs.length) return;
+      latlngs.forEach(function(ll){ bounds.push(ll); });
+
+      var poly = L.polyline(latlngs, {color:color, weight:4, opacity:.9});
+      poly.bindTooltip(t.name, {sticky:true, direction:'top'});
+      poly.bindPopup(
+        '<b>'+t.name+'</b><br>'+(t.area ? t.area+'<br>' : '')+
+        '<span style="color:#94a3b8">'+LABELS[t.diff]+' · '+t.km+' km · 爬升 '+t.ele+' m</span><br>'+
+        '<a href="'+t.gpxUrl+'" download>下载 GPX ↓</a>'
+      );
+      poly.addTo(layerGroup);
+      layers.push({data:t, layer:poly});
+
+      var item = document.createElement('div');
+      item.className = 'item';
+      item.dataset.id = t.id;
+      item.innerHTML =
+        '<div class="row"><span class="dot" style="background:'+color+'"></span><b>'+t.name+'</b></div>'+
+        '<div class="meta">'+t.km+' km · 爬升 '+t.ele+' m · '+LABELS[t.diff]+'</div>'+
+        '<a class="dl" href="'+t.gpxUrl+'" download>GPX 文件 ↓</a>';
+      item.onclick = function(e){
+        if (e.target.tagName === 'A') return;
+        map.flyToBounds(poly.getBounds(), {padding:[60,60], maxZoom:15});
+        poly.openPopup();
+        Array.prototype.forEach.call(listEl.children, function(el){ el.classList.remove('active'); });
+        item.classList.add('active');
+      };
+      listEl.appendChild(item);
+    });
+
+    if (bounds.length) map.fitBounds(L.latLngBounds(bounds), {padding:[45,45]});
+    applyFilter();
+  }
+
+  function applyFilter(){
+    layers.forEach(function(o){
+      if (visible(o.data)) {
+        if (!map.hasLayer(o.layer)) o.layer.addTo(layerGroup);
+      } else if (map.hasLayer(o.layer)) {
+        layerGroup.removeLayer(o.layer);
+      }
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.item'), function(el){
+      var t = allItems.filter(function(x){ return x.id === el.dataset.id; })[0];
+      el.style.display = t && visible(t) ? '' : 'none';
+    });
+    var shown = layers.filter(function(o){ return visible(o.data); });
+    var ll = [];
+    shown.forEach(function(o){ o.data.pts.forEach(function(p){ ll.push([p.lat, p.lng]); }); });
+    if (ll.length) map.fitBounds(L.latLngBounds(ll), {padding:[45,45]});
+  }
+
+  document.getElementById('filters').addEventListener('click', function(e){
+    var btn = e.target.closest('button[data-k]');
+    if (!btn) return;
+    filterKey = btn.dataset.k;
+    Array.prototype.forEach.call(this.children, function(b){ b.classList.toggle('on', b === btn); });
+    applyFilter();
+  });
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+</body>
+</html>
