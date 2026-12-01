@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="description" content="TrailHead — 山地车速降/耐力/越野步道分享社区。查询难度、长度、位置，实时查看路况报告。" />
+    <title>TrailHead · MTB Trail Community · 开发者：Hugo Li</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2322c55e' d='M11.5 1 7 3.2l1 1.6 2.8-1.3 3.7 4.1-3.4 2.5-.3 4.7 3 2.5 2.4-3.6 2.1.6-.3 4.2 1.7-.6v-4.9l-1-3.2 1.8-.2-1.4-2.6-1.8.6-1-2.5zm.4 8.5-.8.6.6.9 1-1.2zm5.9 6.5-3.6 1.1-1.2 4.3-.9.6 1.1 1 .8-1 1.2 1.4.9-.6-.8-1 2.9-.9zm-8.3 0-.9 4.8-1.4.4 1 1 .8-3.4-1.5.4z'/%3E%3C/svg%3E" />
+    <script>
+(function(){
+  if (window.__thAskCode) return;
+  function st(el,s){ for(var k in s){ el.style[k]=s[k]; } }
+  window.__thAskCode = function(email){
+    return new Promise(function(resolve){
+      var mask=document.createElement('div');
+      st(mask,{position:'fixed',left:'0',top:'0',right:'0',bottom:'0',background:'rgba(15,23,42,0.72)',display:'flex',alignItems:'center',justifyContent:'center',zIndex:'99999',fontFamily:'system-ui,-apple-system,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif'});
+      var box=document.createElement('div');
+      st(box,{width:'min(92vw,380px)',background:'#111827',border:'1px solid #1f2937',borderRadius:'14px',padding:'22px',color:'#e5e7eb',boxShadow:'0 20px 50px rgba(0,0,0,0.5)'});
+      var title=document.createElement('div');
+      title.textContent='邮箱验证';
+      st(title,{fontSize:'16px',fontWeight:'600',marginBottom:'8px'});
+      var desc=document.createElement('div');
+      desc.textContent='我们已向 '+(email||'你的邮箱')+' 发送验证码，请输入邮件中的 6 位数字完成注册。';
+      st(desc,{fontSize:'13px',color:'#9ca3af',lineHeight:'1.6',marginBottom:'16px',wordBreak:'break-all'});
+      var input=document.createElement('input');
+      input.type='text'; input.inputMode='numeric'; input.maxLength='6'; input.placeholder='6 位验证码'; input.autocomplete='one-time-code';
+      st(input,{width:'100%',boxSizing:'border-box',padding:'11px 12px',borderRadius:'9px',border:'1px solid #374151',background:'#0b1220',color:'#e5e7eb',fontSize:'16px',letterSpacing:'6px',textAlign:'center',outline:'none'});
+      var row=document.createElement('div'); st(row,{display:'flex',gap:'10px',marginTop:'16px'});
+      var cancel=document.createElement('button'); cancel.type='button'; cancel.textContent='取消';
+      st(cancel,{flex:'1',padding:'10px',borderRadius:'9px',border:'1px solid #374151',background:'transparent',color:'#9ca3af',cursor:'pointer',fontSize:'14px'});
+      var ok=document.createElement('button'); ok.type='button'; ok.textContent='验证并注册';
+      st(ok,{flex:'1',padding:'10px',borderRadius:'9px',border:'0',background:'#22c55e',color:'#052e16',fontWeight:'600',cursor:'pointer',fontSize:'14px'});
+      row.appendChild(cancel); row.appendChild(ok);
+      box.appendChild(title); box.appendChild(desc); box.appendChild(input); box.appendChild(row);
+      mask.appendChild(box); document.body.appendChild(mask); input.focus();
+      function done(v){ document.removeEventListener('keydown',onKey); if(mask.parentNode){ mask.parentNode.removeChild(mask); } resolve(v); }
+      function submit(){ var v=(input.value||'').trim(); if(!v){ input.style.borderColor='#ef4444'; input.focus(); return; } done(v); }
+      function onKey(e){ if(e.key==='Escape'){ done(null); } else if(e.key==='Enter'){ submit(); } }
+      ok.addEventListener('click',submit);
+      cancel.addEventListener('click',function(){ done(null); });
+      mask.addEventListener('click',function(e){ if(e.target===mask){ done(null); } });
+      document.addEventListener('keydown',onKey);
+    });
+  };
+})();
+</script><script type="module" crossorigin src="./assets/index-D3xIpu-f.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DgUNoUr6.css">
+  </head>
+  <body>
+    <div id="app"></div>
+    <script>
+(function(){
+  try { if (localStorage.getItem('th_szguide_hide') === '1') return; } catch(e) {}
+  var link = document.createElement('a');
+  link.href = './shenzhen-mtb.html';
+  link.style.cssText = 'position:fixed;left:16px;bottom:calc(18px + env(safe-area-inset-bottom, 0px));z-index:9990;display:flex;align-items:center;gap:7px;background:linear-gradient(135deg,#14532d,#166534);color:#dcfce7;border:1px solid rgba(34,197,94,.55);border-radius:999px;padding:9px 14px;font-size:13px;font-weight:600;text-decoration:none;box-shadow:0 8px 24px rgba(2,6,23,.5);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif';
+  var txt = document.createElement('span');
+  txt.textContent = '⛰️ 指南';
+  var close = document.createElement('span');
+  close.textContent = '✕';
+  close.style.cssText = 'margin-left:4px;opacity:.65;font-size:11px;padding:2px 4px;border-radius:50%';
+  close.addEventListener('click', function(ev){
+    ev.preventDefault(); ev.stopPropagation();
+    try { localStorage.setItem('th_szguide_hide','1'); } catch(e) {}
+    if (link.parentNode) link.parentNode.removeChild(link);
+  });
+  link.appendChild(txt); link.appendChild(close);
+  document.addEventListener('DOMContentLoaded', function(){ document.body.appendChild(link); });
+  if (document.body) document.body.appendChild(link);
+})();
+  </script>
+  <script>
+(function(){
+var TARGET = './map.html';
+function isMapHref(h){ return h === '#/map' || h === './#/map' || h === '/#/map'; }
+function fix(a){
+  var h = a.getAttribute('href') || '';
+  if (isMapHref(h)) {
+    a.setAttribute('href', TARGET);
+    a.setAttribute('data-th-map-link', '1');
+  }
+}
+function scan(root){
+  var list = (root || document).querySelectorAll ? (root || document).querySelectorAll('a[href]') : [];
+  for (var i = 0; i < list.length; i++) fix(list[i]);
+}
+document.addEventListener('click', function(e){
+  var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+  if (!a) return;
+  var h = a.getAttribute('href') || '';
+  if (isMapHref(h) || h === TARGET || a.getAttribute('data-th-map-link') === '1') {
+    e.preventDefault();
+    e.stopPropagation();
+    location.href = TARGET;
+  }
+}, true);
+document.addEventListener('DOMContentLoaded', function(){ scan(document); });
+scan(document);
+if (window.MutationObserver) {
+  new MutationObserver(function(records){
+    for (var i = 0; i < records.length; i++) {
+      var n = records[i].target;
+      if (n && n.nodeType === 1) {
+        fix(n);
+        scan(n);
+      }
+    }
+  }).observe(document.documentElement, {childList:true, subtree:true});
+}
+})();
+  </script>
+
+</body>
+</html>
+
