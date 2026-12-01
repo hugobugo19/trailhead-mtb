@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TrailHead · 以 Hugo 身份发布深圳山地车径</title>
+<style>
+  body{margin:0;background:#0f172a;color:#e5e7eb;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 20px 60px}
+  h1{font-size:20px;margin:0 0 6px}
+  .sub{color:#94a3b8;font-size:13px;margin-bottom:22px}
+  .card{background:#111827;border:1px solid #1f2937;border-radius:12px;padding:18px;margin-bottom:16px}
+  label{display:block;font-size:13px;color:#9ca3af;margin:12px 0 6px}
+  input{width:100%;box-sizing:border-box;padding:11px 12px;border-radius:9px;border:1px solid #374151;background:#0b1220;color:#e5e7eb;font-size:15px;outline:none}
+  input:focus{border-color:#22c55e}
+  button{margin-top:16px;width:100%;padding:12px;border:0;border-radius:9px;background:#22c55e;color:#052e16;font-weight:700;font-size:15px;cursor:pointer}
+  button:disabled{opacity:.55;cursor:not-allowed}
+  #log{margin-top:18px;background:#0b1220;border:1px solid #1f2937;border-radius:10px;padding:14px;font-size:13px;white-space:pre-wrap;max-height:340px;overflow:auto}
+  .ok{color:#4ade80}.err{color:#f87171}.dim{color:#94a3b8}
+  .warn{background:#3f2d16;border:1px solid #92400e;color:#fcd34d;border-radius:10px;padding:12px;font-size:13px;margin-bottom:16px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+  .cell{background:#0b1220;border:1px solid #1f2937;border-radius:9px;overflow:hidden}
+  .cell img{display:block;width:100%;height:92px;object-fit:cover;background:#111827}
+  .cell .n{font-size:11px;color:#9ca3af;padding:6px 8px;line-height:1.3}
+  .cell.bad{border-color:#7f1d1d}
+  .cell.bad .n{color:#f87171}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>以 Hugo 身份发布 · 深圳山地车径指南</h1>
+  <div class="sub">此页面在你的浏览器本地运行，直接向 CloudBase 写入数据。密码不会保存、不会上传。</div>
+
+  <div class="warn">前置条件：环境 <b>cloudbase-d4gxxk2gcee492698</b> 已创建 <b>trails</b> 集合，且权限 <code>create: auth != null</code>。发布完成后请回到控制台删除本页。</div>
+
+  <div class="card">
+    <div style="font-size:13px;color:#9ca3af">封面图预览（<span id="cnt">加载中…</span>）</div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div class="card">
+    <label>邮箱</label>
+    <input id="email" type="email" value="hugoli2022@163.com" />
+    <label>密码（仅本次使用，不保存）</label>
+    <input id="pwd" type="password" placeholder="输入密码" autocomplete="current-password" />
+    <button id="go">登录并发布 12 条深圳步道</button>
+    <button id="diag" style="background:#334155;color:#e5e7eb">连接自检（不登录，只测网络与集合）</button>
+    <div id="log">等待操作…</div>
+  </div>
+</div>
+
+<script type="module">
+const ENV = 'cloudbase-d4gxxk2gcee492698';
+const AUTHOR = 'Hugo';
+const logEl = document.getElementById('log');
+const grid = document.getElementById('grid');
+const cntEl = document.getElementById('cnt');
+
+function log(msg, cls) {
+  const line = document.createElement('div');
+  if (cls) line.className = cls;
+  line.textContent = msg;
+  logEl.appendChild(line);
+  logEl.scrollTop = logEl.scrollHeight;
+}
+
+// CloudBase 抛的是普通对象（{code, msg}），不是 Error，必须序列化才看得见
+function errText(e) {
+  if (e == null) return '未知错误';
+  if (typeof e === 'string') return e;
+  const parts = [];
+  ['code', 'msg', 'message', 'error', 'error_code', 'error_description', 'requestId'].forEach(k => {
+    if (e[k] != null && e[k] !== '') parts.push(k + '=' + (typeof e[k] === 'object' ? JSON.stringify(e[k]) : e[k]));
+  });
+  if (parts.length) return parts.join('  |  ');
+  try { return JSON.stringify(e, Object.getOwnPropertyNames(e)); } catch (_) { return String(e); }
+}
+
+let TRAILS = [];
+
+function renderGrid() {
+  grid.innerHTML = '';
+  TRAILS.forEach(t => {
+    const cell = document.createElement('div');
+    cell.className = 'cell';
+    const img = document.createElement('img');
+    img.src = t.cover;
+    img.alt = t.name;
+    img.onerror = () => {
+      cell.classList.add('bad');
+      img.remove();
+      const ph = document.createElement('div');
+      ph.style.cssText = 'height:92px;display:flex;align-items:center;justify-content:center;color:#f87171;font-size:11px';
+      ph.textContent = '图片未上传';
+      cell.insertBefore(ph, cell.firstChild);
+    };
+    const n = document.createElement('div');
+    n.className = 'n';
+    n.textContent = t.name;
+    cell.appendChild(img);
+    cell.appendChild(n);
+    grid.appendChild(cell);
+  });
+  cntEl.textContent = TRAILS.length + ' 条';
+}
+
+try {
+  const res = await fetch('./trails-shenzhen.json', { cache: 'no-store' });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  TRAILS = await res.json();
+  log('已加载数据 ' + TRAILS.length + ' 条', 'dim');
+  renderGrid();
+} catch (e) {
+  cntEl.textContent = '加载失败';
+  log('数据文件加载失败：' + (e && e.message || e) + '（trails-shenzhen.json 需要与本页在同一目录）', 'err');
+}
+
+document.getElementById('go').addEventListener('click', async () => {
+  const btn = document.getElementById('go');
+  const email = document.getElementById('email').value.trim();
+  const pwd = document.getElementById('pwd').value;
+  if (!email || !pwd) { log('请填写邮箱和密码', 'err'); return; }
+  if (!TRAILS.length) { log('没有可发布的数据', 'err'); return; }
+  btn.disabled = true;
+
+  try {
+    log('加载 CloudBase SDK…', 'dim');
+    const mod = await import('/assets/index.esm-Dm_ikkfu.js');
+    const app = mod.default.init({ env: ENV });
+    const auth = app.auth();
+    const db = app.database();
+
+    log('登录 ' + email + ' …', 'dim');
+    await auth.signInWithEmailAndPassword(email, pwd);
+    const st = await auth.getLoginState();
+    if (!st || !st.user) throw new Error('登录失败：未获取到用户状态');
+    log('登录成功，uid = ' + (st.user.uid || ''), 'ok');
+
+    log('检查已发布内容…', 'dim');
+    const exist = await db.collection('trails').where({ authorName: AUTHOR }).limit(100).get();
+    const have = new Set((exist.data || []).map(d => d.name));
+    if (have.size) log('已有 ' + have.size + ' 条同名作者记录，重复名称将跳过', 'dim');
+
+    let ok = 0, skip = 0, fail = 0, withPhoto = 0;
+    for (const t of TRAILS) {
+      if (have.has(t.name)) { log('跳过（已存在）：' + t.name, 'dim'); skip++; continue; }
+      const now = new Date().toISOString();
+      const photos = t.cover ? [t.cover] : [];
+      const doc = Object.assign({}, t, {
+        photos,
+        gpxTrack: [],
+        rating: 0, ratingCount: 0, viewCount: 0,
+        authorName: AUTHOR,
+        authorUid: st.user.uid || '',
+        createdAt: now, updatedAt: now
+      });
+      delete doc.cover;
+      delete doc.id;
+      try {
+        const r = await db.collection('trails').add(doc);
+        if (photos.length) withPhoto++;
+        log('✓ ' + t.name + '  图 ' + (photos.length ? '1' : '0') + '  id=' + (r && (r.id || r._id) || ''), 'ok');
+        ok++;
+      } catch (e) {
+        log('✗ ' + t.name + '  ' + ((e && (e.message || e.msg)) || e), 'err');
+        fail++;
+      }
+    }
+    log('完成：成功 ' + ok + ' 条（含封面 ' + withPhoto + ' 条），跳过 ' + skip + ' 条，失败 ' + fail + ' 条', fail ? 'err' : 'ok');
+    if (fail === 0) log('请回到控制台删除本页 publish-hugo.html，然后到社区首页查看步道列表。', 'ok');
+  } catch (e) {
+    const txt = errText(e);
+    log('出错：' + txt, 'err');
+    if (/unreachable|Failed to fetch/i.test(txt)) {
+      log('这条通常是「登录方式未开启」：服务端返回 4xx 且缺 CORS 头，浏览器只能报网络失败。', 'dim');
+      log('去控制台 → 登录授权，开启「用户名密码登录」和「邮箱验证码登录」。', 'dim');
+    } else {
+      log('常见原因：trails 集合未创建 / create 权限未设为 auth != null / 账号未注册。', 'dim');
+    }
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+// 连接自检：不登录，只验证 SDK 能否加载、网络是否通、trails 集合是否可访问
+document.getElementById('diag').addEventListener('click', async () => {
+  logEl.innerHTML = '';
+  log('=== 连接自检开始 ===', 'dim');
+  try {
+    log('[1/3] 加载 SDK 模块…', 'dim');
+    const mod = await import('/assets/index.esm-Dm_ikkfu.js');
+    log('      SDK 模块加载成功', 'ok');
+
+    log('[2/3] 初始化环境 ' + ENV + ' …', 'dim');
+    const app = mod.default.init({ env: ENV });
+    const auth = app.auth();
+    const db = app.database();
+    log('      初始化成功', 'ok');
+
+    log('[3/3] 读取 trails 集合（限 1 条）…', 'dim');
+    try {
+      const r = await db.collection('trails').limit(1).get();
+      log('      读取成功，返回 ' + ((r.data || []).length) + ' 条', 'ok');
+      log('      云端数据已经是公开可读的，问题只在登录环节', 'dim');
+    } catch (e2) {
+      log('      读取失败：' + errText(e2), 'err');
+      log('      若含 permission/PERMISSION 字样 → 集合权限问题；含 CORS/network 字样 → 安全域名问题', 'dim');
+    }
+
+    try {
+      const st = await auth.getLoginState();
+      log('      当前登录态：' + (st && st.user ? ('已登录 ' + (st.user.uid || '')) : '未登录'), 'dim');
+    } catch (e3) {
+      log('      登录态查询失败：' + errText(e3), 'err');
+    }
+    log('=== 自检结束 ===', 'dim');
+  } catch (e) {
+    log('自检中断：' + errText(e), 'err');
+  }
+});
+</script>
+</body>
+</html>
