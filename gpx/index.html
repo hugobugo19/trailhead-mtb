@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TrailHead · 深圳山地车径 GPX 轨迹下载</title>
+<style>
+  :root{--bg:#0b1220;--card:#131c31;--line:rgba(148,163,184,.16);--text:#e8eefc;--muted:#94a3b8;--accent:#22c55e}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
+  .wrap{max-width:860px;margin:0 auto;padding:36px 20px 64px}
+  h1{font-size:24px;margin:0 0 6px}
+  .sub{color:var(--muted);font-size:14px;margin-bottom:22px}
+  .warn{border:1px solid rgba(245,158,11,.45);background:rgba(245,158,11,.09);color:#fcd34d;border-radius:12px;padding:12px 16px;font-size:13px;margin-bottom:22px}
+  ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+  li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  li b{display:block;font-size:15px}
+  li small{color:var(--muted);font-size:12.5px}
+  a.dl{color:#052e16;background:var(--accent);border-radius:999px;padding:7px 15px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
+  a.dl:hover{filter:brightness(1.1)}
+  a.back{color:var(--accent);font-size:13px;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>深圳山地车径 · GPX 轨迹下载</h1>
+  <p class="sub">共 24 条 TrailHead 路线（深圳 12 条 + 加拿大/美国 12 条），点击即可下载标准 GPX 1.1 文件（含经纬度、海拔与时间）。</p>
+  <div class="warn">注意：以下轨迹为依据路线公开资料生成的<b>示意轨迹</b>，非实测 GPS 记录，仅供导航与训练规划参考。实际骑行请以现场标识、地图与景区规定为准。</div>
+  <ul id="list"></ul>
+  <p style="margin-top:26px"><a class="back" href="../#/discover">← 返回 TrailHead 发现更多路线</a></p>
+</div>
+<script>
+const items = [
+  ["yinhu","银湖后山赛道","罗湖区 · 银湖后山"],
+  ["maluanshan","马峦山赛道","龙岗区 · 马峦山"],
+  ["xidesheng","喜德盛山地车基地","光明区 · 公明"],
+  ["dayun","大运赛道","龙岗区 · 大运片区"],
+  ["dajingshan","大井山赛道","宝安区 · 大井山"],
+  ["guanlanhu","观澜湖山地赛道","龙华区 · 观澜湖乡村俱乐部"],
+  ["wudishan","无敌山赛道","龙岗区 · 无敌山"],
+  ["tanglangshan","塘朗山赛道","南山区 · 塘朗山"],
+  ["meilinhou","梅林后山 · 水库","福田区 · 梅林后山水库"],
+  ["luotian","罗田森林公园骑行环线","宝安区 · 罗田森林公园"],
+  ["sanzhoutian","三洲田绿道爬坡线","盐田区 · 三洲田"],
+  ["meilin-yinhu","梅林山—银湖山郊野径穿越","福田区 / 罗湖区 · 梅林山—银湖山"],
+  ["aline","A-Line","加拿大 · 惠斯勒（Whistler, BC）"],
+  ["dirtmerchant","Dirt Merchant","加拿大 · 惠斯勒（Whistler, BC）"],
+  ["goatsgully","Goat's Gully","加拿大 · 惠斯勒（Whistler, BC）"],
+  ["heybubs","Hey Bub's","加拿大 · 北温哥华（North Vancouver, BC）"],
+  ["combi","Combi","加拿大 · 惠斯勒（Whistler, BC）"],
+  ["seatosky","Sea to Sky Trail","加拿大 · 斯阔米什（Squamish, BC）"],
+  ["wholeenchilada","The Whole Enchilada","美国 · 摩押（Moab, Utah）"],
+  ["slickrock","Slickrock Trail","美国 · 摩押（Moab, Utah）"],
+  ["porcupinerim","Porcupine Rim","美国 · 摩押（Moab, Utah）"],
+  ["bootlegcanyon","Bootleg Canyon","美国 · 博尔德城（Boulder City, Nevada）"],
+  ["marinheadlands","Marin Headlands","美国 · 旧金山（Marin Headlands, CA）"],
+  ["demoforest","Soquel Demonstration Forest","美国 · 圣克鲁兹（Santa Cruz, CA）"]
+];
+const list = document.getElementById('list');
+items.forEach(([id,name,area])=>{
+  const li=document.createElement('li');
+  li.innerHTML='<div><b>'+name+'</b><small>'+area+'</small></div><a class="dl" href="./'+id+'.gpx" download="'+name+'.gpx">下载 GPX ↓</a>';
+  list.appendChild(li);
+});
+</script>
+</body>
+</html>
