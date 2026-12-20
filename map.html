@@ -28,6 +28,7 @@
   .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
   .item b{font-size:13.5px;font-weight:600;flex:1}
   .item small{color:var(--muted);font-size:11.5px}
+  .item .country{font-size:11px;color:var(--muted);background:rgba(148,163,184,.1);border:1px solid var(--line);border-radius:999px;padding:2px 8px;white-space:nowrap}
   .item .meta{margin:5px 0 0 17px;font-size:11.5px;color:var(--muted)}
   .item .dl{display:inline-block;margin:6px 0 0 17px;font-size:11.5px;color:#86efac;text-decoration:none;border-bottom:1px dashed rgba(134,239,172,.5)}
   .legend{position:absolute;z-index:1000;right:14px;bottom:26px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-size:12px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
@@ -85,17 +86,26 @@
       desc:'使用 Leaflet 展示 24 条 GPX 路线（深圳 12 + 加拿大/美国 12）。点击列表定位，点击轨迹查看详情。',
       all:'全部', beginner:'入门', intermediate:'进阶', advanced:'高级', expert:'专家',
       note:'轨迹为依据公开路线资料生成的示意线路，非实测 GPS 记录，仅供规划参考。',
-      climb:'爬升', dlPopup:'下载 GPX ↓', dlList:'GPX 文件 ↓', loadFail:'路线数据加载失败：'
+      climb:'爬升', dlPopup:'下载 GPX ↓', dlList:'GPX 文件 ↓', loadFail:'路线数据加载失败：',
+      countries:{ '中国':'中国', '加拿大':'加拿大', '美国':'美国' }
     },
     en: {
       title:'Route Map', back:'← Back to TrailHead',
       desc:'Explore 24 GPX routes (12 Shenzhen + 12 Canada/US) with Leaflet. Click a route to locate it, click a track for details.',
       all:'All', beginner:'Beginner', intermediate:'Intermediate', advanced:'Advanced', expert:'Expert',
       note:'Tracks are illustrative routes generated from public trail data, not recorded GPS. For planning reference only.',
-      climb:'Gain', dlPopup:'Download GPX ↓', dlList:'GPX file ↓', loadFail:'Failed to load route data: '
+      climb:'Gain', dlPopup:'Download GPX ↓', dlList:'GPX file ↓', loadFail:'Failed to load route data: ',
+      countries:{ '中国':'China', '加拿大':'Canada', '美国':'USA' }
     }
   };
   var T = IS_EN ? I18N.en : I18N.zh;
+  function countryOf(area){
+    var a = area || '';
+    if (a.indexOf('加拿大') === 0) return '加拿大';
+    if (a.indexOf('美国') === 0) return '美国';
+    return '中国';
+  }
+  function countryLabel(area){ return (T.countries && T.countries[countryOf(area)]) || countryOf(area); }
   var COLORS = {beginner:'#22c55e', intermediate:'#f59e0b', advanced:'#ef4444', expert:'#7c3aed'};
   var LABELS = {beginner:T.beginner, intermediate:T.intermediate, advanced:T.advanced, expert:T.expert};
   var booted = false;
@@ -175,7 +185,7 @@
       var poly = L.polyline(latlngs, {color:color, weight:4, opacity:.9});
       poly.bindTooltip(t.name, {sticky:true, direction:'top'});
       poly.bindPopup(
-        '<b>'+t.name+'</b><br>'+(t.area ? t.area+'<br>' : '')+
+        '<b>'+t.name+'</b> <span style="font-size:11px;color:#94a3b8">['+countryLabel(t.area)+']</span><br>'+(t.area ? t.area+'<br>' : '')+
         '<span style="color:#94a3b8">'+LABELS[t.diff]+' · '+t.km+' km · '+T.climb+' '+t.ele+' m</span><br>'+
         '<a href="'+t.gpxUrl+'" download>'+T.dlPopup+'</a>'
       );
@@ -186,7 +196,7 @@
       item.className = 'item';
       item.dataset.id = t.id;
       item.innerHTML =
-        '<div class="row"><span class="dot" style="background:'+color+'"></span><b>'+t.name+'</b></div>'+
+        '<div class="row"><span class="dot" style="background:'+color+'"></span><b>'+t.name+'</b><small class="country">'+countryLabel(t.area)+'</small></div>'+
         '<div class="meta">'+t.km+' km · '+T.climb+' '+t.ele+' m · '+LABELS[t.diff]+'</div>'+
         '<a class="dl" href="'+t.gpxUrl+'" download>'+T.dlList+'</a>';
       item.onclick = function(e){
