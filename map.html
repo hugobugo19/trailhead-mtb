@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>路线地图 · TrailHead MTB</title>
-<meta name="description" content="TrailHead 深圳山地车径 GPX 路线地图，使用 Leaflet 展示全部 12 条路线轨迹。" />
+<meta name="description" content="TrailHead MTB GPX route map powered by Leaflet." />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';" />
 <style>
   :root{--bg:#0b1220;--panel:rgba(15,23,42,.94);--line:rgba(148,163,184,.2);--text:#e8eefc;--muted:#94a3b8;--accent:#22c55e}
@@ -53,8 +53,8 @@
 
 <div class="panel">
   <div class="head">
-    <h1>山地车径 · 路线地图</h1>
-    <p>使用 Leaflet 展示 24 条 GPX 路线（深圳 12 + 加拿大/美国 12）。点击列表定位，点击轨迹查看详情。<br /><a href="./#/discover">← 返回 TrailHead 社区</a></p>
+    <h1 id="mapTitle">山地车径 · 路线地图</h1>
+    <p id="mapDesc">使用 Leaflet 展示 24 条 GPX 路线（深圳 12 + 加拿大/美国 12）。点击列表定位，点击轨迹查看详情。<br /><a href="./#/discover">← 返回 TrailHead 社区</a></p>
   </div>
   <div class="filters" id="filters">
     <button class="on" data-k="all">全部</button>
@@ -67,22 +67,55 @@
 </div>
 
 <div class="legend">
-  <div><i style="background:#22c55e"></i>入门</div>
-  <div><i style="background:#f59e0b"></i>进阶</div>
-  <div><i style="background:#ef4444"></i>高级</div>
-  <div><i style="background:#7c3aed"></i>专家</div>
+  <div data-k="beginner"><i style="background:#22c55e"></i>入门</div>
+  <div data-k="intermediate"><i style="background:#f59e0b"></i>进阶</div>
+  <div data-k="advanced"><i style="background:#ef4444"></i>高级</div>
+  <div data-k="expert"><i style="background:#7c3aed"></i>专家</div>
 </div>
-<div class="note">轨迹为依据公开路线资料生成的示意线路，非实测 GPS 记录，仅供规划参考。</div>
+<div class="note" id="mapNote">轨迹为依据公开路线资料生成的示意线路，非实测 GPS 记录，仅供规划参考。</div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" onerror="var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';document.head.appendChild(s);"></script>
 <script>
 (function(){
+  var IS_EN = false;
+  try { IS_EN = localStorage.getItem('trailhead_locale') === 'en'; } catch(e){}
+  var I18N = {
+    zh: {
+      title:'路线地图', back:'← 返回 TrailHead 社区',
+      desc:'使用 Leaflet 展示 24 条 GPX 路线（深圳 12 + 加拿大/美国 12）。点击列表定位，点击轨迹查看详情。',
+      all:'全部', beginner:'入门', intermediate:'进阶', advanced:'高级', expert:'专家',
+      note:'轨迹为依据公开路线资料生成的示意线路，非实测 GPS 记录，仅供规划参考。',
+      climb:'爬升', dlPopup:'下载 GPX ↓', dlList:'GPX 文件 ↓', loadFail:'路线数据加载失败：'
+    },
+    en: {
+      title:'Route Map', back:'← Back to TrailHead',
+      desc:'Explore 24 GPX routes (12 Shenzhen + 12 Canada/US) with Leaflet. Click a route to locate it, click a track for details.',
+      all:'All', beginner:'Beginner', intermediate:'Intermediate', advanced:'Advanced', expert:'Expert',
+      note:'Tracks are illustrative routes generated from public trail data, not recorded GPS. For planning reference only.',
+      climb:'Gain', dlPopup:'Download GPX ↓', dlList:'GPX file ↓', loadFail:'Failed to load route data: '
+    }
+  };
+  var T = IS_EN ? I18N.en : I18N.zh;
+  var COLORS = {beginner:'#22c55e', intermediate:'#f59e0b', advanced:'#ef4444', expert:'#7c3aed'};
+  var LABELS = {beginner:T.beginner, intermediate:T.intermediate, advanced:T.advanced, expert:T.expert};
   var booted = false;
   var map, layerGroup, layers = [], allItems = [], filterKey = 'all';
-  var COLORS = {beginner:'#22c55e', intermediate:'#f59e0b', advanced:'#ef4444', expert:'#7c3aed'};
-  var LABELS = {beginner:'入门', intermediate:'进阶', advanced:'高级', expert:'专家'};
+
+  function applyStaticI18n(){
+    document.documentElement.lang = IS_EN ? 'en' : 'zh-CN';
+    document.title = T.title + ' · TrailHead MTB';
+    document.getElementById('mapTitle').textContent = T.title;
+    document.getElementById('mapDesc').innerHTML = T.desc + '<br /><a href="./#/discover">' + T.back + '</a>';
+    document.getElementById('mapNote').textContent = T.note;
+    Array.prototype.forEach.call(document.querySelectorAll('#filters button'), function(b){ b.textContent = T[b.dataset.k]; });
+    Array.prototype.forEach.call(document.querySelectorAll('.legend div[data-k]'), function(d){
+      var k = d.dataset.k;
+      d.innerHTML = '<i style="background:'+COLORS[k]+'"></i>'+T[k];
+    });
+  }
 
   function boot(){
+    applyStaticI18n();
     if (typeof L === 'undefined') { setTimeout(boot, 120); return; }
     if (booted) return;
     booted = true;
@@ -120,7 +153,7 @@
       });
       draw();
     }).catch(function(e){
-      document.getElementById('list').innerHTML = '<div style="padding:14px;color:#f87171;font-size:13px">路线数据加载失败：'+(e && e.message || e)+'</div>';
+      document.getElementById('list').innerHTML = '<div style="padding:14px;color:#f87171;font-size:13px">'+T.loadFail+(e && e.message || e)+'</div>';
     });
   }
 
@@ -143,8 +176,8 @@
       poly.bindTooltip(t.name, {sticky:true, direction:'top'});
       poly.bindPopup(
         '<b>'+t.name+'</b><br>'+(t.area ? t.area+'<br>' : '')+
-        '<span style="color:#94a3b8">'+LABELS[t.diff]+' · '+t.km+' km · 爬升 '+t.ele+' m</span><br>'+
-        '<a href="'+t.gpxUrl+'" download>下载 GPX ↓</a>'
+        '<span style="color:#94a3b8">'+LABELS[t.diff]+' · '+t.km+' km · '+T.climb+' '+t.ele+' m</span><br>'+
+        '<a href="'+t.gpxUrl+'" download>'+T.dlPopup+'</a>'
       );
       poly.addTo(layerGroup);
       layers.push({data:t, layer:poly});
@@ -154,8 +187,8 @@
       item.dataset.id = t.id;
       item.innerHTML =
         '<div class="row"><span class="dot" style="background:'+color+'"></span><b>'+t.name+'</b></div>'+
-        '<div class="meta">'+t.km+' km · 爬升 '+t.ele+' m · '+LABELS[t.diff]+'</div>'+
-        '<a class="dl" href="'+t.gpxUrl+'" download>GPX 文件 ↓</a>';
+        '<div class="meta">'+t.km+' km · '+T.climb+' '+t.ele+' m · '+LABELS[t.diff]+'</div>'+
+        '<a class="dl" href="'+t.gpxUrl+'" download>'+T.dlList+'</a>';
       item.onclick = function(e){
         if (e.target.tagName === 'A') return;
         map.flyToBounds(poly.getBounds(), {padding:[60,60], maxZoom:15});
