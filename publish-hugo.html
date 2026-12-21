@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>TrailHead · 以 Hugo 身份发布深圳山地车径</title>
+<title>TrailHead · Publish Shenzhen MTB Trails</title>
 <style>
   body{margin:0;background:#0f172a;color:#e5e7eb;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
   .wrap{max-width:760px;margin:0 auto;padding:28px 20px 60px}
@@ -24,34 +24,130 @@
   .cell .n{font-size:11px;color:#9ca3af;padding:6px 8px;line-height:1.3}
   .cell.bad{border-color:#7f1d1d}
   .cell.bad .n{color:#f87171}
+  .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+  .bar span{font-size:12px;color:#94a3b8}
+  .bar button{width:auto;margin:0;padding:6px 12px;font-size:12px;background:#334155;color:#e5e7eb}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>以 Hugo 身份发布 · 深圳山地车径指南</h1>
-  <div class="sub">此页面在你的浏览器本地运行，直接向 CloudBase 写入数据。密码不会保存、不会上传。</div>
+  <div class="bar"><span data-i18n="langLabel">语言 / Language：</span><button id="zh" data-i18n="zhBtn">中文</button><button id="en" data-i18n="enBtn">English</button></div>
+  <h1 data-i18n="h1">以 Hugo 身份发布 · 深圳山地车径指南</h1>
+  <div class="sub" data-i18n="sub">此页面在你的浏览器本地运行，直接向 CloudBase 写入数据。密码不会保存、不会上传。</div>
 
-  <div class="warn">前置条件：环境 <b>cloudbase-d4gxxk2gcee492698</b> 已创建 <b>trails</b> 集合，且权限 <code>create: auth != null</code>。发布完成后请回到控制台删除本页。</div>
+  <div class="warn" data-i18n="warn">前置条件：环境 <b>cloudbase-d4gxxk2gcee492698</b> 已创建 <b>trails</b> 集合，且权限 <code>create: auth != null</code>。发布完成后请回到控制台删除本页。</div>
 
   <div class="card">
-    <div style="font-size:13px;color:#9ca3af">封面图预览（<span id="cnt">加载中…</span>）</div>
+    <div style="font-size:13px;color:#9ca3af"><span data-i18n="coverPreview">封面图预览（</span><span id="cnt" data-i18n="loadingShort">加载中…</span><span data-i18n="coverPreviewEnd">）</span></div>
     <div class="grid" id="grid"></div>
   </div>
 
   <div class="card">
-    <label>邮箱</label>
+    <label data-i18n="emailLabel">邮箱</label>
     <input id="email" type="email" value="hugoli2022@163.com" />
-    <label>密码（仅本次使用，不保存）</label>
-    <input id="pwd" type="password" placeholder="输入密码" autocomplete="current-password" />
-    <button id="go">登录并发布 12 条深圳步道</button>
-    <button id="diag" style="background:#334155;color:#e5e7eb">连接自检（不登录，只测网络与集合）</button>
-    <div id="log">等待操作…</div>
+    <label data-i18n="pwdLabel">密码（仅本次使用，不保存）</label>
+    <input id="pwd" type="password" placeholder="输入密码" data-i18n-ph="pwdPh" autocomplete="current-password" />
+    <button id="go" data-i18n="goBtn">登录并发布 12 条深圳步道</button>
+    <button id="diag" style="background:#334155;color:#e5e7eb" data-i18n="diagBtn">连接自检（不登录，只测网络与集合）</button>
+    <div id="log" data-i18n="waiting">等待操作…</div>
   </div>
 </div>
 
+<script>
+(function(){
+  var D = {
+    zh:{
+      langLabel:'语言 / Language：',zhBtn:'中文',enBtn:'English',
+      title:'TrailHead · 以 Hugo 身份发布深圳山地车径',
+      h1:'以 Hugo 身份发布 · 深圳山地车径指南',
+      sub:'此页面在你的浏览器本地运行，直接向 CloudBase 写入数据。密码不会保存、不会上传。',
+      warn:'前置条件：环境 cloudbase-d4gxxk2gcee492698 已创建 trails 集合，且权限 create: auth != null。发布完成后请回到控制台删除本页。',
+      coverPreview:'封面图预览（',coverPreviewEnd:'）',loadingShort:'加载中…',
+      emailLabel:'邮箱',pwdLabel:'密码（仅本次使用，不保存）',pwdPh:'输入密码',
+      goBtn:'登录并发布 12 条深圳步道',diagBtn:'连接自检（不登录，只测网络与集合）',waiting:'等待操作…',
+      errUnknown:'未知错误',imgMissing:'图片未上传',trailsUnit:' 条',loadFail:'加载失败',
+      logLoaded:function(n){return '已加载数据 '+n+' 条';},
+      logDataFail:function(e){return '数据文件加载失败：'+e+'（trails-shenzhen.json 需要与本页在同一目录）';},
+      needCredentials:'请填写邮箱和密码',noData:'没有可发布的数据',
+      loadingSdk:'加载 CloudBase SDK…',login:function(e){return '登录 '+e+' …';},
+      loginFail:'登录失败：未获取到用户状态',loginOk:function(uid){return '登录成功，uid = '+uid;},
+      checkExist:'检查已发布内容…',haveDup:function(n){return '已有 '+n+' 条同名作者记录，重复名称将跳过';},
+      skip:function(n){return '跳过（已存在）：'+n;},
+      added:function(n,p,id){return '✓ '+n+'  图 '+(p?1:0)+'  id='+id;},
+      addFail:function(n,e){return '✗ '+n+'  '+e;},
+      done:function(ok,photo,skip,fail){return '完成：成功 '+ok+' 条（含封面 '+photo+' 条），跳过 '+skip+' 条，失败 '+fail+' 条';},
+      removePage:'请回到控制台删除本页 publish-hugo.html，然后到社区首页查看步道列表。',
+      error:function(t){return '出错：'+t;},
+      hintCors:'这条通常是「登录方式未开启」：服务端返回 4xx 且缺 CORS 头，浏览器只能报网络失败。',
+      hintAuth:'去控制台 → 登录授权，开启「用户名密码登录」和「邮箱验证码登录」。',
+      hintCommon:'常见原因：trails 集合未创建 / create 权限未设为 auth != null / 账号未注册。',
+      diagStart:'=== 连接自检开始 ===',diag1:'[1/3] 加载 SDK 模块…',diag1ok:'      SDK 模块加载成功',
+      diag2:function(e){return '[2/3] 初始化环境 '+e+' …';},diag2ok:'      初始化成功',
+      diag3:'[3/3] 读取 trails 集合（限 1 条）…',diag3ok:function(n){return '      读取成功，返回 '+n+' 条';},
+      diag3note:'      云端数据已经是公开可读的，问题只在登录环节',
+      diag3fail:function(e){return '      读取失败：'+e;},
+      diag3hint:'      若含 permission/PERMISSION 字样 → 集合权限问题；含 CORS/network 字样 → 安全域名问题',
+      loginState:function(s){return '      当前登录态：'+s;},loggedIn:function(uid){return '已登录 '+uid;},notLogged:'未登录',
+      loginStateFail:function(e){return '      登录态查询失败：'+e;},diagEnd:'=== 自检结束 ===',
+      diagBreak:function(e){return '自检中断：'+e;}
+    },
+    en:{
+      langLabel:'Language / 语言：',zhBtn:'中文',enBtn:'English',
+      title:'TrailHead · Publish Shenzhen MTB Trails as Hugo',
+      h1:'Publish as Hugo · Shenzhen MTB Trail Guide',
+      sub:'This page runs locally in your browser and writes directly to CloudBase. Your password is never saved or uploaded.',
+      warn:'Prerequisites: environment cloudbase-d4gxxk2gcee492698 has a trails collection with permission create: auth != null. Delete this page from the console after publishing.',
+      coverPreview:'Cover preview (',coverPreviewEnd:')',loadingShort:'Loading…',
+      emailLabel:'Email',pwdLabel:'Password (one-time use, not saved)',pwdPh:'Enter password',
+      goBtn:'Sign in & publish 12 Shenzhen trails',diagBtn:'Connection check (no login, tests network & collection)',waiting:'Waiting…',
+      errUnknown:'Unknown error',imgMissing:'Image not uploaded',trailsUnit:' trails',loadFail:'Load failed',
+      logLoaded:function(n){return 'Loaded '+n+' trails';},
+      logDataFail:function(e){return 'Failed to load data: '+e+' (trails-shenzhen.json must be in the same directory)';},
+      needCredentials:'Please enter email and password',noData:'No data to publish',
+      loadingSdk:'Loading CloudBase SDK…',login:function(e){return 'Signing in '+e+' …';},
+      loginFail:'Login failed: no user state returned',loginOk:function(uid){return 'Signed in, uid = '+uid;},
+      checkExist:'Checking published trails…',haveDup:function(n){return n+' existing records by the same author; duplicates will be skipped';},
+      skip:function(n){return 'Skipped (exists): '+n;},
+      added:function(n,p,id){return '✓ '+n+'  image '+(p?1:0)+'  id='+id;},
+      addFail:function(n,e){return '✗ '+n+'  '+e;},
+      done:function(ok,photo,skip,fail){return 'Done: '+ok+' added ('+photo+' with cover), '+skip+' skipped, '+fail+' failed';},
+      removePage:'Delete publish-hugo.html from the console, then view the trail list on the community home page.',
+      error:function(t){return 'Error: '+t;},
+      hintCors:'This usually means sign-in is disabled: the server returns 4xx without CORS headers, so the browser only reports a network failure.',
+      hintAuth:'Go to Console → Authentication and enable "Username & password" and "Email verification code" sign-in.',
+      hintCommon:'Common causes: trails collection missing / create permission not set to auth != null / account not registered.',
+      diagStart:'=== Connection check started ===',diag1:'[1/3] Loading SDK module…',diag1ok:'      SDK module loaded',
+      diag2:function(e){return '[2/3] Initializing environment '+e+' …';},diag2ok:'      Initialized',
+      diag3:'[3/3] Reading trails collection (limit 1)…',diag3ok:function(n){return '      Read OK, returned '+n+' record(s)';},
+      diag3note:'      Cloud data is publicly readable; the issue is only with sign-in',
+      diag3fail:function(e){return '      Read failed: '+e;},
+      diag3hint:'      "permission/PERMISSION" → collection permission; "CORS/network" → security domain',
+      loginState:function(s){return '      Sign-in state: '+s;},loggedIn:function(uid){return 'Signed in '+uid;},notLogged:'Not signed in',
+      loginStateFail:function(e){return '      Sign-in state query failed: '+e;},diagEnd:'=== Connection check finished ===',
+      diagBreak:function(e){return 'Check interrupted: '+e;}
+    }
+  };
+  function loc(){ try{ return localStorage.getItem('trailhead_locale')==='en' ? 'en' : 'zh'; }catch(e){ return 'zh'; } }
+  var T = D[loc()];
+  function apply(){
+    T = D[loc()];
+    document.documentElement.lang = loc()==='en' ? 'en' : 'zh-CN';
+    document.title = T.title;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){ var k=el.getAttribute('data-i18n'); if(T[k]!==undefined) el.textContent=T[k]; });
+    document.querySelectorAll('[data-i18n-ph]').forEach(function(el){ var k=el.getAttribute('data-i18n-ph'); if(T[k]!==undefined) el.setAttribute('placeholder',T[k]); });
+    if (window.__renderCnt) window.__renderCnt();
+  }
+  window.__pubT = function(){ return T; };
+  document.getElementById('zh').onclick=function(){ try{localStorage.setItem('trailhead_locale','zh');}catch(e){} apply(); };
+  document.getElementById('en').onclick=function(){ try{localStorage.setItem('trailhead_locale','en');}catch(e){} apply(); };
+  apply();
+  setInterval(apply, 500);
+})();
+</script>
 <script type="module">
 const ENV = 'cloudbase-d4gxxk2gcee492698';
 const AUTHOR = 'Hugo';
+const T = () => (window.__pubT && window.__pubT()) || {};
 const logEl = document.getElementById('log');
 const grid = document.getElementById('grid');
 const cntEl = document.getElementById('cnt');
@@ -64,9 +160,8 @@ function log(msg, cls) {
   logEl.scrollTop = logEl.scrollHeight;
 }
 
-// CloudBase 抛的是普通对象（{code, msg}），不是 Error，必须序列化才看得见
 function errText(e) {
-  if (e == null) return '未知错误';
+  if (e == null) return T().errUnknown || 'Unknown error';
   if (typeof e === 'string') return e;
   const parts = [];
   ['code', 'msg', 'message', 'error', 'error_code', 'error_description', 'requestId'].forEach(k => {
@@ -91,7 +186,7 @@ function renderGrid() {
       img.remove();
       const ph = document.createElement('div');
       ph.style.cssText = 'height:92px;display:flex;align-items:center;justify-content:center;color:#f87171;font-size:11px';
-      ph.textContent = '图片未上传';
+      ph.textContent = T().imgMissing || 'Image not uploaded';
       cell.insertBefore(ph, cell.firstChild);
     };
     const n = document.createElement('div');
@@ -101,49 +196,52 @@ function renderGrid() {
     cell.appendChild(n);
     grid.appendChild(cell);
   });
-  cntEl.textContent = TRAILS.length + ' 条';
+  cntEl.textContent = TRAILS.length + (T().trailsUnit || ' trails');
 }
+window.__renderCnt = function(){
+  cntEl.textContent = TRAILS.length ? (TRAILS.length + (T().trailsUnit || ' trails')) : (T().loadingShort || 'Loading…');
+};
 
 try {
   const res = await fetch('./trails-shenzhen.json', { cache: 'no-store' });
   if (!res.ok) throw new Error('HTTP ' + res.status);
   TRAILS = await res.json();
-  log('已加载数据 ' + TRAILS.length + ' 条', 'dim');
+  log((T().logLoaded ? T().logLoaded(TRAILS.length) : 'Loaded '+TRAILS.length), 'dim');
   renderGrid();
 } catch (e) {
-  cntEl.textContent = '加载失败';
-  log('数据文件加载失败：' + (e && e.message || e) + '（trails-shenzhen.json 需要与本页在同一目录）', 'err');
+  cntEl.textContent = T().loadFail || 'Load failed';
+  log(T().logDataFail ? T().logDataFail(e && e.message || e) : ('Failed to load data: '+e), 'err');
 }
 
 document.getElementById('go').addEventListener('click', async () => {
   const btn = document.getElementById('go');
   const email = document.getElementById('email').value.trim();
   const pwd = document.getElementById('pwd').value;
-  if (!email || !pwd) { log('请填写邮箱和密码', 'err'); return; }
-  if (!TRAILS.length) { log('没有可发布的数据', 'err'); return; }
+  if (!email || !pwd) { log(T().needCredentials || 'Please enter email and password', 'err'); return; }
+  if (!TRAILS.length) { log(T().noData || 'No data to publish', 'err'); return; }
   btn.disabled = true;
 
   try {
-    log('加载 CloudBase SDK…', 'dim');
-    const mod = await import('/assets/index.esm-Dm_ikkfu.js');
+    log(T().loadingSdk || 'Loading CloudBase SDK…', 'dim');
+    const mod = await import('./assets/index.esm-Dm_ikkfu.js');
     const app = mod.default.init({ env: ENV });
     const auth = app.auth();
     const db = app.database();
 
-    log('登录 ' + email + ' …', 'dim');
+    log(T().login ? T().login(email) : ('Signing in '+email+' …'), 'dim');
     await auth.signInWithEmailAndPassword(email, pwd);
     const st = await auth.getLoginState();
-    if (!st || !st.user) throw new Error('登录失败：未获取到用户状态');
-    log('登录成功，uid = ' + (st.user.uid || ''), 'ok');
+    if (!st || !st.user) throw new Error(T().loginFail || 'Login failed');
+    log(T().loginOk ? T().loginOk(st.user.uid || '') : 'Signed in', 'ok');
 
-    log('检查已发布内容…', 'dim');
+    log(T().checkExist || 'Checking published trails…', 'dim');
     const exist = await db.collection('trails').where({ authorName: AUTHOR }).limit(100).get();
     const have = new Set((exist.data || []).map(d => d.name));
-    if (have.size) log('已有 ' + have.size + ' 条同名作者记录，重复名称将跳过', 'dim');
+    if (have.size) log(T().haveDup ? T().haveDup(have.size) : (have.size+' existing'), 'dim');
 
     let ok = 0, skip = 0, fail = 0, withPhoto = 0;
     for (const t of TRAILS) {
-      if (have.has(t.name)) { log('跳过（已存在）：' + t.name, 'dim'); skip++; continue; }
+      if (have.has(t.name)) { log(T().skip ? T().skip(t.name) : ('Skipped '+t.name), 'dim'); skip++; continue; }
       const now = new Date().toISOString();
       const photos = t.cover ? [t.cover] : [];
       const doc = Object.assign({}, t, {
@@ -159,63 +257,62 @@ document.getElementById('go').addEventListener('click', async () => {
       try {
         const r = await db.collection('trails').add(doc);
         if (photos.length) withPhoto++;
-        log('✓ ' + t.name + '  图 ' + (photos.length ? '1' : '0') + '  id=' + (r && (r.id || r._id) || ''), 'ok');
+        log(T().added ? T().added(t.name, photos.length, (r && (r.id || r._id) || '')) : ('✓ '+t.name), 'ok');
         ok++;
       } catch (e) {
-        log('✗ ' + t.name + '  ' + ((e && (e.message || e.msg)) || e), 'err');
+        log(T().addFail ? T().addFail(t.name, ((e && (e.message || e.msg)) || e)) : ('✗ '+t.name), 'err');
         fail++;
       }
     }
-    log('完成：成功 ' + ok + ' 条（含封面 ' + withPhoto + ' 条），跳过 ' + skip + ' 条，失败 ' + fail + ' 条', fail ? 'err' : 'ok');
-    if (fail === 0) log('请回到控制台删除本页 publish-hugo.html，然后到社区首页查看步道列表。', 'ok');
+    log(T().done ? T().done(ok, withPhoto, skip, fail) : 'Done', fail ? 'err' : 'ok');
+    if (fail === 0) log(T().removePage || 'Delete this page after publishing.', 'ok');
   } catch (e) {
     const txt = errText(e);
-    log('出错：' + txt, 'err');
+    log(T().error ? T().error(txt) : ('Error: '+txt), 'err');
     if (/unreachable|Failed to fetch/i.test(txt)) {
-      log('这条通常是「登录方式未开启」：服务端返回 4xx 且缺 CORS 头，浏览器只能报网络失败。', 'dim');
-      log('去控制台 → 登录授权，开启「用户名密码登录」和「邮箱验证码登录」。', 'dim');
+      log(T().hintCors || 'Sign-in may be disabled.', 'dim');
+      log(T().hintAuth || 'Enable sign-in methods in the console.', 'dim');
     } else {
-      log('常见原因：trails 集合未创建 / create 权限未设为 auth != null / 账号未注册。', 'dim');
+      log(T().hintCommon || 'Check collection and permissions.', 'dim');
     }
   } finally {
     btn.disabled = false;
   }
 });
 
-// 连接自检：不登录，只验证 SDK 能否加载、网络是否通、trails 集合是否可访问
 document.getElementById('diag').addEventListener('click', async () => {
   logEl.innerHTML = '';
-  log('=== 连接自检开始 ===', 'dim');
+  log(T().diagStart || '=== Connection check started ===', 'dim');
   try {
-    log('[1/3] 加载 SDK 模块…', 'dim');
-    const mod = await import('/assets/index.esm-Dm_ikkfu.js');
-    log('      SDK 模块加载成功', 'ok');
+    log(T().diag1 || '[1/3] Loading SDK…', 'dim');
+    const mod = await import('./assets/index.esm-Dm_ikkfu.js');
+    log(T().diag1ok || '      SDK loaded', 'ok');
 
-    log('[2/3] 初始化环境 ' + ENV + ' …', 'dim');
+    log(T().diag2 ? T().diag2(ENV) : '[2/3] Initializing…', 'dim');
     const app = mod.default.init({ env: ENV });
     const auth = app.auth();
     const db = app.database();
-    log('      初始化成功', 'ok');
+    log(T().diag2ok || '      Initialized', 'ok');
 
-    log('[3/3] 读取 trails 集合（限 1 条）…', 'dim');
+    log(T().diag3 || '[3/3] Reading trails…', 'dim');
     try {
       const r = await db.collection('trails').limit(1).get();
-      log('      读取成功，返回 ' + ((r.data || []).length) + ' 条', 'ok');
-      log('      云端数据已经是公开可读的，问题只在登录环节', 'dim');
+      log(T().diag3ok ? T().diag3ok((r.data || []).length) : '      Read OK', 'ok');
+      log(T().diag3note || 'Cloud data is publicly readable.', 'dim');
     } catch (e2) {
-      log('      读取失败：' + errText(e2), 'err');
-      log('      若含 permission/PERMISSION 字样 → 集合权限问题；含 CORS/network 字样 → 安全域名问题', 'dim');
+      log(T().diag3fail ? T().diag3fail(errText(e2)) : ('      Read failed: '+e2), 'err');
+      log(T().diag3hint || 'Check permissions / security domain.', 'dim');
     }
 
     try {
       const st = await auth.getLoginState();
-      log('      当前登录态：' + (st && st.user ? ('已登录 ' + (st.user.uid || '')) : '未登录'), 'dim');
+      log(T().loginState ? T().loginState(st && st.user ? T().loggedIn(st.user.uid || '') : T().notLogged) : '      Sign-in state', 'dim');
     } catch (e3) {
-      log('      登录态查询失败：' + errText(e3), 'err');
+      log(T().loginStateFail ? T().loginStateFail(errText(e3)) : '      State query failed', 'err');
     }
-    log('=== 自检结束 ===', 'dim');
+    log(T().diagEnd || '=== Check finished ===', 'dim');
   } catch (e) {
-    log('自检中断：' + errText(e), 'err');
+    log(T().diagBreak ? T().diagBreak(errText(e)) : ('Check interrupted: '+e), 'err');
   }
 });
 </script>
