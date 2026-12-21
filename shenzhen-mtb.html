@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#0b1220" />
-<meta name="description" content="深圳山地自行车径报道（Hugo）：官方骑行道、山林野径、经典速降赛道、2026 年新规、装备与季节建议。TrailHead MTB 社区。" />
+<meta name="description" content="Shenzhen MTB trails guide by Hugo: official rides, wild trails, downhill tracks, 2026 rules, gear and seasons. TrailHead MTB community." />
 <title>深圳山地车径报道 · Hugo · TrailHead MTB 社区</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2322c55e' d='M11.5 1 7 3.2l1 1.6 2.8-1.3 3.7 4.1-3.4 2.5-.3 4.7 3 2.5 2.4-3.6 2.1.6-.3 4.2 1.7-.6v-4.9l-1-3.2 1.8-.2-1.4-2.6-1.8.6-1-2.5zm.4 8.5-.8.6.6.9 1-1.2zm5.9 6.5-3.6 1.1-1.2 4.3-.9.6 1.1 1 .8-1 1.2 1.4.9-.6-.8-1 2.9-.9zm-8.3 0-.9 4.8-1.4.4 1 1 .8-3.4-1.5.4z'/%3E%3C/svg%3E" />
 <style>
@@ -26,7 +26,6 @@ a:hover{text-decoration:underline}
 img{max-width:100%;display:block}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 
-/* topbar */
 .topbar{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:12px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:var(--text)}
@@ -35,7 +34,6 @@ img{max-width:100%;display:block}
 .back{font-size:13px;color:var(--text-2);border:1px solid var(--line);padding:7px 13px;border-radius:999px;transition:.2s}
 .back:hover{color:var(--text);border-color:var(--accent);text-decoration:none}
 
-/* hero */
 .hero{position:relative;border-bottom:1px solid var(--line)}
 .hero img{width:100%;height:min(52vw,440px);object-fit:cover}
 .hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,18,32,.15),rgba(11,18,32,.55) 55%,var(--bg))}
@@ -53,20 +51,17 @@ img{max-width:100%;display:block}
 .author-card b{font-size:14.5px}
 .author-card p{margin:4px 0 0;font-size:12.8px;color:var(--text-2)}
 
-/* stats */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:-1px 0 0;padding:22px 0 6px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
 .stat b{display:block;font-size:22px;color:var(--accent)}
 .stat span{font-size:12.5px;color:var(--text-2)}
 
-/* sections */
 section{padding:34px 0 6px}
 .sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 h2{margin:0;font-size:22px}
 .sec-head .sub{color:var(--text-3);font-size:13px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
 
-/* rules */
 .rules{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .rule h3{margin:0 0 8px;font-size:15px;display:flex;gap:8px;align-items:center}
 .rule ul{margin:0;padding-left:18px;color:var(--text-2);font-size:13.5px}
@@ -74,13 +69,11 @@ h2{margin:0;font-size:22px}
 .tag-danger{color:#fca5a5;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.4);font-size:11px;padding:2px 8px;border-radius:999px}
 .tag-ok{color:#86efac;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.4);font-size:11px;padding:2px 8px;border-radius:999px}
 
-/* filters */
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .chip{cursor:pointer;user-select:none;font-size:13px;color:var(--text-2);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 15px;transition:.15s}
 .chip:hover{color:var(--text)}
 .chip.on{background:rgba(34,197,94,.16);border-color:var(--accent);color:#86efac}
 
-/* trail cards */
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .trail{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
 .trail:hover{transform:translateY(-2px);border-color:rgba(34,197,94,.5)}
@@ -103,7 +96,6 @@ h2{margin:0;font-size:22px}
 .go{color:var(--accent);font-size:12.5px;white-space:nowrap}
 .hide{display:none!important}
 
-/* dh list */
 .dhlist{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .dh{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-s);padding:14px 16px}
 .dh h4{margin:0 0 4px;font-size:14px}
@@ -112,20 +104,17 @@ h2{margin:0;font-size:22px}
 .dh .types{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
 .dh .types i{font-style:normal;font-size:11px;color:#93c5fd;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.35);border-radius:999px;padding:2px 8px}
 
-/* profiles */
 .profile{margin-bottom:14px}
 .profile h4{margin:0 0 4px;font-size:14.5px}
 .profile .cap{font-size:12.5px;color:var(--text-3);margin-bottom:8px}
 svg.chart{width:100%;height:auto;background:var(--card-2);border:1px solid var(--line);border-radius:var(--radius-s)}
 
-/* seasons */
 .seasons{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .season{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
 .season b{display:block;font-size:14px;margin-bottom:6px}
 .season p{margin:0;font-size:12.5px;color:var(--text-2)}
 .season .warnline{color:#fcd34d;font-size:12px;margin-top:6px}
 
-/* gear */
 .gear-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;align-items:stretch}
 .gear-grid img{border-radius:var(--radius);border:1px solid var(--line);height:100%;object-fit:cover}
 .check{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;font-size:13px;color:var(--text-2)}
@@ -133,14 +122,12 @@ svg.chart{width:100%;height:auto;background:var(--card-2);border:1px solid var(-
 .check li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
 .check li.opt::before{content:"＋";color:var(--info)}
 
-/* gallery */
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .gallery figure{margin:0;position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
 .gallery img{height:200px;width:100%;object-fit:cover;transition:transform .3s}
 .gallery figure:hover img{transform:scale(1.04)}
 .gallery figcaption{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(11,18,32,.9));padding:26px 12px 10px;font-size:12.5px;color:#dbe4f5}
 
-/* videos */
 .videos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .video{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;display:flex;flex-direction:column;gap:7px;transition:transform .15s,border-color .15s}
 .video:hover{transform:translateY(-2px);border-color:rgba(34,197,94,.55);text-decoration:none}
@@ -150,7 +137,6 @@ svg.chart{width:100%;height:auto;background:var(--card-2);border:1px solid var(-
 .video p{margin:0;font-size:12.5px;color:var(--text-2);flex:1}
 .video .vgo{font-size:12px;color:var(--accent)}
 
-/* footer */
 footer{margin-top:40px;border-top:1px solid var(--line);background:var(--bg-soft)}
 footer .wrap{padding:26px 20px 34px;color:var(--text-3);font-size:12.5px}
 footer h4{color:var(--text-2);margin:0 0 8px;font-size:13.5px}
@@ -176,23 +162,23 @@ footer li{margin:3px 0}
 
 <header class="topbar">
   <div class="wrap">
-    <div class="brand"><span class="dot">🚵</span>深圳山地车径指南 <small>· TrailHead MTB 社区</small></div>
-    <a class="back" href="./#/discover">← 返回 TrailHead</a>
+    <div class="brand"><span class="dot">🚵</span><span data-i18n="brand">深圳山地车径指南</span> <small data-i18n="brandSub">· TrailHead MTB 社区</small></div>
+    <a class="back" href="./#/discover" data-i18n="back">← 返回 TrailHead</a>
   </div>
 </header>
 
 <div class="hero">
-  <img src="./assets/img/hero.jpg" alt="深圳山林中的山地车骑行者" />
+  <img src="./assets/img/hero.jpg" alt="Mountain biker in Shenzhen trails" />
   <div class="veil"></div>
   <div class="inner">
     <div class="wrap">
-      <span class="badge">📥 报道 · 2026 年 10 月 19 日</span>
-      <h1>深圳山地车径完全指南</h1>
-      <p>从官方便捷骑行道到山林野径，从入门环湖到 450 米爬坡拉练——一座山海连城的城市，藏着华南最密集的城市山地车资源。本页由 TrailHead 社区整理，点击卡片可跳转到站点内的路线详情页。</p>
+      <span class="badge" data-i18n="badge">📥 报道 · 2026 年 10 月 19 日</span>
+      <h1 data-i18n="heroTitle">深圳山地车径完全指南</h1>
+      <p data-i18n="heroDesc">从官方便捷骑行道到山林野径，从入门环湖到 450 米爬坡拉练——一座山海连城的城市，藏着华南最密集的城市山地车资源。本页由 TrailHead 社区整理，点击卡片可跳转到站点内的路线详情页。</p>
       <div class="byline">
         <span class="ava">H</span>
-        <div><b>Hugo</b><span class="meta2">TrailHead 社区 · 发布于 2026-10-19</span></div>
-        <a href="./#/community">社区动态 →</a>
+        <div><b>Hugo</b><span class="meta2" data-i18n="bylineMeta">TrailHead 社区 · 发布于 2026-10-19</span></div>
+        <a href="./#/community" data-i18n="communityLink">社区动态 →</a>
       </div>
     </div>
   </div>
@@ -201,172 +187,140 @@ footer li{margin:3px 0}
 <main class="wrap">
 
   <div class="stats">
-    <div class="stat"><b>280+ km</b><span>已建成休闲骑行道（截至 2025 年底）</span></div>
-    <div class="stat"><b>1,350 座</b><span>全市公园总数</span></div>
-    <div class="stat"><b>4,000+ km</b><span>「鹏城万里」多层次步道总里程</span></div>
-    <div class="stat"><b>10 座</b><span>骑行驿站（含前海骑行服务中心）</span></div>
+    <div class="stat"><b>280+ km</b><span data-i18n="s1">已建成休闲骑行道（截至 2025 年底）</span></div>
+    <div class="stat"><b>1,350</b><span data-i18n="s2">全市公园总数</span></div>
+    <div class="stat"><b>4,000+ km</b><span data-i18n="s3">「鹏城万里」多层次步道总里程</span></div>
+    <div class="stat"><b>10</b><span data-i18n="s4">骑行驿站（含前海骑行服务中心）</span></div>
   </div>
 
   <section id="rules">
-    <div class="sec-head"><h2>📜 2026 年新规速览</h2><span class="sub">深圳首次为骑行道与远足径立规</span></div>
+    <div class="sec-head"><h2 data-i18n="rulesTitle">📜 2026 年新规速览</h2><span class="sub" data-i18n="rulesSub">深圳首次为骑行道与远足径立规</span></div>
     <div class="rules">
       <div class="card rule">
-        <h3><span class="tag-ok">可骑</span>《深圳市休闲骑行道管理规定（试行）》</h3>
+        <h3><span class="tag-ok" data-i18n="tagOk">可骑</span><span data-i18n="rule1Title">《深圳市休闲骑行道管理规定（试行）》</span></h3>
         <ul>
-          <li>2026 年 8 月 1 日起施行，有效期三年。</li>
-          <li><b>禁入</b>：机动车（含摩托车）与电动自行车等载具。</li>
-          <li><b>九类禁止行为</b>：酒后骑行、逆向骑行、扶身并行、单手/双手离把、追逐曲折竞驶、牵引攀扶、违规载人、牵引宠物、擅设障碍占道。</li>
-          <li>急弯、陡坡等高风险路段及人流密集区，须按标识<b>减速慢行或下车推行</b>。</li>
-          <li>各骑行道明确开放时间，出入口设有公告牌。</li>
+          <li data-i18n="r11">2026 年 8 月 1 日起施行，有效期三年。</li>
+          <li><b data-i18n="r12b">禁入</b><span data-i18n="r12">：机动车（含摩托车）与电动自行车等载具。</span></li>
+          <li><b data-i18n="r13b">九类禁止行为</b><span data-i18n="r13">：酒后骑行、逆向骑行、扶身并行、单手/双手离把、追逐曲折竞驶、牵引攀扶、违规载人、牵引宠物、擅设障碍占道。</span></li>
+          <li><span data-i18n="r14">急弯、陡坡等高风险路段及人流密集区，须按标识</span><b data-i18n="r14b">减速慢行或下车推行</b><span data-i18n="r14c">。</span></li>
+          <li data-i18n="r15">各骑行道明确开放时间，出入口设有公告牌。</li>
         </ul>
       </div>
       <div class="card rule">
-        <h3><span class="tag-danger">禁骑</span>《深圳市远足径管理规定》</h3>
+        <h3><span class="tag-danger" data-i18n="tagNo">禁骑</span><span data-i18n="rule2Title">《深圳市远足径管理规定》</span></h3>
         <ul>
-          <li>2026 年 8 月 10 日起施行。</li>
-          <li>远足径（徒步径）明确<b>禁止擅自骑行自行车、电动车、摩托车</b>等八类行为之一。</li>
-          <li>严禁携带火种上山、破坏野生动植物、擅自进入未开放区域。</li>
-          <li>换句话说：<b>徒步径不能骑车</b>——山地越野请选择官方开放的骑行道或明确允许骑行的路段。</li>
-          <li>查询可骑绿道：微信小程序「深i绿道」→ 选择「可骑行」。</li>
+          <li data-i18n="r21">2026 年 8 月 10 日起施行。</li>
+          <li><span data-i18n="r22">远足径（徒步径）明确</span><b data-i18n="r22b">禁止擅自骑行自行车、电动车、摩托车</b><span data-i18n="r22c">等八类行为之一。</span></li>
+          <li data-i18n="r23">严禁携带火种上山、破坏野生动植物、擅自进入未开放区域。</li>
+          <li><span data-i18n="r24">换句话说：</span><b data-i18n="r24b">徒步径不能骑车</b><span data-i18n="r24c">——山地越野请选择官方开放的骑行道或明确允许骑行的路段。</span></li>
+          <li data-i18n="r25">查询可骑绿道：微信小程序「深i绿道」→ 选择「可骑行」。</li>
         </ul>
       </div>
     </div>
   </section>
 
   <section id="trails">
-    <div class="sec-head"><h2>🚵 精选路线</h2><span class="sub">点击卡片查看站点详情页（含地图与路况）</span></div>
+    <div class="sec-head"><h2 data-i18n="trailsTitle">🚵 精选路线</h2><span class="sub" data-i18n="trailsSub">点击卡片查看站点详情页（含地图与路况）</span></div>
     <div class="chips" id="chips"></div>
     <div class="grid" id="grid"></div>
   </section>
 
   <section id="dh">
-    <div class="sec-head"><h2>⛰️ 经典山地越野与速降赛道</h2><span class="sub">深圳老骑友心中的“野径地图”</span></div>
+    <div class="sec-head"><h2 data-i18n="dhTitle">⛰️ 经典山地越野与速降赛道</h2><span class="sub" data-i18n="dhSub">深圳老骑友心中的“野径地图”</span></div>
     <div class="card" style="margin-bottom:14px;border-color:rgba(245,158,11,.35)">
-      <p style="margin:0;font-size:13px;color:#fcd34d">⚠️ 合规提示：以下赛道多为民间车友多年开辟或历史资料（最早整理于 2017 年），部分位于郊野公园或徒步径范围——按 2026 年新规<b>徒步径禁止骑行</b>。出发前请以现场公告牌和管理部门要求为准，禁止骑行的路段请勿进入或推行通过。</p>
+      <p style="margin:0;font-size:13px;color:#fcd34d" data-i18n="dhWarn">⚠️ 合规提示：以下赛道多为民间车友多年开辟或历史资料（最早整理于 2017 年），部分位于郊野公园或徒步径范围——按 2026 年新规徒步径禁止骑行。出发前请以现场公告牌和管理部门要求为准，禁止骑行的路段请勿进入或推行通过。</p>
     </div>
-    <div class="dhlist">
-      <div class="dh"><h4>银湖后山赛道</h4><div class="loc">罗湖区 · 深圳最早速降赛道</div><p>由早期车队开发，因著名的“锁骨台”闻名，临近香港，曾吸引大批速降高手，也是道卡斯速降联赛赛道之一。</p><div class="types"><i>DH</i></div></div>
-      <div class="dh"><h4>马峦山赛道</h4><div class="loc">龙岗区 · 深圳第二条速降赛道</div><p>长约 800 余米、落差约 170 米，综合路况丰富且偏陡，曾举办道卡斯速降赛，练习时请务必控制速度、结伴同行。</p><div class="types"><i>Enduro</i><i>DH</i></div></div>
-      <div class="dh"><h4>喜德盛山地车基地</h4><div class="loc">光明区 · 公明</div><p>全长约 5.5 公里的 XC/Trail 级赛道，由亚洲车神廖武雄团队规划设计；土质松软，多巨石、碎石与树根，爬坡路段不少，对控车要求高。</p><div class="types"><i>XC</i><i>Trail</i></div></div>
-      <div class="dh"><h4>大运赛道</h4><div class="loc">龙岗区 · 大运片区</div><p>距离较短，上半段开阔、连续 S 弯加飞包，下半段为高速林道，是深圳速降联赛指定赛道之一，XC 到 DH 皆可玩。</p><div class="types"><i>XC</i><i>DH</i></div></div>
-      <div class="dh"><h4>大井山赛道</h4><div class="loc">宝安区</div><p>从普通上山路成长为深圳周末人气练车场，设有大抛台与压弯墙，是练甩尾与压弯的好去处，曾举办深圳速降联赛。</p><div class="types"><i>Enduro</i><i>DH</i></div></div>
-      <div class="dh"><h4>观澜湖山地赛道</h4><div class="loc">龙华区 · 观澜湖乡村俱乐部</div><p>5A 级景区内打造的 10 公里专业赛道，平均宽 3 米，采用“之”字形设计与高低难度交替，是中国首条会员制全封闭越野赛道（骑行需报名申请）。</p><div class="types"><i>XC</i><i>Trail</i></div></div>
-      <div class="dh"><h4>无敌山赛道</h4><div class="loc">龙岗区</div><p>拥有连续弯墙与不同高度的飞包，可玩性和可塑性极高，曾有多位香港顶级车手在此开班授课，现为广东速降联赛赛道之一。</p><div class="types"><i>DH</i></div></div>
-      <div class="dh"><h4>塘朗山赛道</h4><div class="loc">南山区</div><p>下坡全程约 1 公里，专为弯道与连续小跳台设计，难度不高，是初学 Enduro/DH 的经典入门线，也曾是深圳速降联赛赛道。</p><div class="types"><i>XC</i><i>DH</i></div></div>
-      <div class="dh"><h4>梅林后山 · 水库</h4><div class="loc">福田区</div><p>相对小众的越野路线，设有弯墙，路线崎岖、树根与石块交错，适合往返刷线练控车与平衡，建议结伴骑行。</p><div class="types"><i>XC</i><i>DH</i></div></div>
-    </div>
+    <div class="dhlist" id="dhlist"></div>
   </section>
 
   <section id="profile">
-    <div class="sec-head"><h2>📈 代表性路线海拔剖面</h2><span class="sub">示意剖面，供强度预估参考</span></div>
+    <div class="sec-head"><h2 data-i18n="profileTitle">📈 代表性路线海拔剖面</h2><span class="sub" data-i18n="profileSub">示意剖面，供强度预估参考</span></div>
     <div class="card profile">
-      <h4>罗田森林公园骑行环线 · 10 km / 累计爬升约 200 m</h4>
-      <div class="cap">连续起伏的森林环线：急弯与陡坡交替，限速 15 km/h，靠控车与节奏取胜。</div>
-      <svg class="chart" viewBox="0 0 680 150" role="img" aria-label="罗田环线海拔剖面示意">
+      <h4 data-i18n="p1Title">罗田森林公园骑行环线 · 10 km / 累计爬升约 200 m</h4>
+      <div class="cap" data-i18n="p1Cap">连续起伏的森林环线：急弯与陡坡交替，限速 15 km/h，靠控车与节奏取胜。</div>
+      <svg class="chart" viewBox="0 0 680 150" role="img" aria-label="Elevation profile">
         <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22c55e" stop-opacity=".45"/><stop offset="1" stop-color="#22c55e" stop-opacity="0"/></linearGradient></defs>
         <path d="M0,120 L40,96 L80,104 L130,78 L180,92 L230,66 L290,84 L340,58 L390,74 L440,50 L500,70 L550,62 L610,88 L680,100 L680,150 L0,150 Z" fill="url(#g1)"/>
         <path d="M0,120 L40,96 L80,104 L130,78 L180,92 L230,66 L290,84 L340,58 L390,74 L440,50 L500,70 L550,62 L610,88 L680,100" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linejoin="round"/>
-        <text x="8" y="18" fill="#64748b" font-size="11">高 · 80m</text><text x="8" y="140" fill="#64748b" font-size="11">0m</text><text x="640" y="140" fill="#64748b" font-size="11">10km</text>
+        <text x="8" y="18" fill="#64748b" font-size="11">HIGH</text><text x="8" y="140" fill="#64748b" font-size="11">0m</text><text x="640" y="140" fill="#64748b" font-size="11">10km</text>
       </svg>
     </div>
     <div class="card profile">
-      <h4>三洲田绿道爬坡线 · 20 km / 累计爬升约 450 m</h4>
-      <div class="cap">深圳经典爬坡拉练：前 12 km 持续上坡，过水库后进入山脊起伏段，最后长放坡下山。</div>
-      <svg class="chart" viewBox="0 0 680 150" role="img" aria-label="三洲田爬坡线海拔剖面示意">
+      <h4 data-i18n="p2Title">三洲田绿道爬坡线 · 20 km / 累计爬升约 450 m</h4>
+      <div class="cap" data-i18n="p2Cap">深圳经典爬坡拉练：前 12 km 持续上坡，过水库后进入山脊起伏段，最后长放坡下山。</div>
+      <svg class="chart" viewBox="0 0 680 150" role="img" aria-label="Elevation profile">
         <defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f59e0b" stop-opacity=".4"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></linearGradient></defs>
         <path d="M0,126 L60,118 L130,104 L200,88 L270,72 L340,58 L410,50 L470,46 L520,54 L570,70 L620,96 L680,116 L680,150 L0,150 Z" fill="url(#g2)"/>
         <path d="M0,126 L60,118 L130,104 L200,88 L270,72 L340,58 L410,50 L470,46 L520,54 L570,70 L620,96 L680,116" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linejoin="round"/>
-        <text x="8" y="18" fill="#64748b" font-size="11">高 · 450m</text><text x="8" y="140" fill="#64748b" font-size="11">0m</text><text x="640" y="140" fill="#64748b" font-size="11">20km</text>
+        <text x="8" y="18" fill="#64748b" font-size="11">HIGH</text><text x="8" y="140" fill="#64748b" font-size="11">0m</text><text x="640" y="140" fill="#64748b" font-size="11">20km</text>
       </svg>
     </div>
     <div class="card profile">
-      <h4>梅林山—银湖山郊野径穿越 · 约 20 km / 累计爬升约 380 m</h4>
-      <div class="cap">两次主要翻越：梅林山北坡热身后登山脊线，银湖山速降 4 km 后沿绿道平路收尾。</div>
-      <svg class="chart" viewBox="0 0 680 150" role="img" aria-label="梅林山银湖山穿越海拔剖面示意">
+      <h4 data-i18n="p3Title">梅林山—银湖山郊野径穿越 · 约 20 km / 累计爬升约 380 m</h4>
+      <div class="cap" data-i18n="p3Cap">两次主要翻越：梅林山北坡热身后登山脊线，银湖山速降 4 km 后沿绿道平路收尾。</div>
+      <svg class="chart" viewBox="0 0 680 150" role="img" aria-label="Elevation profile">
         <defs><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8" stop-opacity=".38"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></linearGradient></defs>
         <path d="M0,118 L50,110 L100,84 L150,64 L200,76 L250,58 L300,72 L350,48 L400,88 L450,72 L500,100 L560,108 L620,112 L680,114 L680,150 L0,150 Z" fill="url(#g3)"/>
         <path d="M0,118 L50,110 L100,84 L150,64 L200,76 L250,58 L300,72 L350,48 L400,88 L450,72 L500,100 L560,108 L620,112 L680,114" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linejoin="round"/>
-        <text x="8" y="18" fill="#64748b" font-size="11">高 · 380m</text><text x="8" y="140" fill="#64748b" font-size="11">0m</text><text x="640" y="140" fill="#64748b" font-size="11">20km</text>
+        <text x="8" y="18" fill="#64748b" font-size="11">HIGH</text><text x="8" y="140" fill="#64748b" font-size="11">0m</text><text x="640" y="140" fill="#64748b" font-size="11">20km</text>
       </svg>
     </div>
   </section>
 
   <section id="season">
-    <div class="sec-head"><h2>🌤️ 季节与时段</h2><span class="sub">深圳亚热带海洋性气候的骑行日历</span></div>
+    <div class="sec-head"><h2 data-i18n="seasonTitle">🌤️ 季节与时段</h2><span class="sub" data-i18n="seasonSub">深圳亚热带海洋性气候的骑行日历</span></div>
     <div class="seasons">
-      <div class="season"><b>🌸 春（3–5 月）</b><p>最佳季节之一。气温舒适，杜鹃与风铃木盛放；偶有回南天，石板路和树根湿滑，注意降低胎压、预留刹车距离。</p></div>
-      <div class="season"><b>☀️ 夏（6–9 月）</b><p>高温高湿，建议清晨 6–9 点或傍晚 17 点后出发，避开正午暴晒；沿海线（深圳湾、盐田）傍晚海风最舒服。</p><div class="warnline">⚠️ 台风季：关注深圳天气预警，雨后山区路段易塌方、湿滑。</div></div>
-      <div class="season"><b>🍂 秋（10–12 月）</b><p>全年最佳。干爽凉爽、能见度高，是三洲田爬坡与山脊穿越的黄金窗口；罗田森林公园秋色最浓。</p></div>
-      <div class="season"><b>❄️ 冬（1–2 月）</b><p>温和少雨，午后 12–16 点体感最佳；清晨山区可能有雾，夜骑务必配前后灯与反光装备。</p></div>
+      <div class="season"><b data-i18n="sea1t">🌸 春（3–5 月）</b><p data-i18n="sea1">最佳季节之一。气温舒适，杜鹃与风铃木盛放；偶有回南天，石板路和树根湿滑，注意降低胎压、预留刹车距离。</p></div>
+      <div class="season"><b data-i18n="sea2t">☀️ 夏（6–9 月）</b><p data-i18n="sea2">高温高湿，建议清晨 6–9 点或傍晚 17 点后出发，避开正午暴晒；沿海线（深圳湾、盐田）傍晚海风最舒服。</p><div class="warnline" data-i18n="sea2w">⚠️ 台风季：关注深圳天气预警，雨后山区路段易塌方、湿滑。</div></div>
+      <div class="season"><b data-i18n="sea3t">🍂 秋（10–12 月）</b><p data-i18n="sea3">全年最佳。干爽凉爽、能见度高，是三洲田爬坡与山脊穿越的黄金窗口；罗田森林公园秋色最浓。</p></div>
+      <div class="season"><b data-i18n="sea4t">❄️ 冬（1–2 月）</b><p data-i18n="sea4">温和少雨，午后 12–16 点体感最佳；清晨山区可能有雾，夜骑务必配前后灯与反光装备。</p></div>
     </div>
   </section>
 
   <section id="gear">
-    <div class="sec-head"><h2>🎒 装备清单</h2><span class="sub">按路线类型自取所需</span></div>
+    <div class="sec-head"><h2 data-i18n="gearTitle">🎒 装备清单</h2><span class="sub" data-i18n="gearSub">按路线类型自取所需</span></div>
     <div class="gear-grid">
-      <img src="./assets/img/gear.jpg" alt="山地车装备平铺图" />
+      <img src="./assets/img/gear.jpg" alt="MTB gear flat lay" />
       <div class="card">
-        <ul class="check">
-          <li>头盔（速降建议全盔）</li>
-          <li>骑行眼镜（防虫防砂）</li>
-          <li>水袋背包 ≥1.5L</li>
-          <li>补胎工具 + 便携打气筒</li>
-          <li>全指手套、护膝</li>
-          <li>能量胶 / 能量棒</li>
-          <li class="opt">护肘、护甲（速降线）</li>
-          <li class="opt">运动相机（记录压弯）</li>
-          <li class="opt">前后灯（夜骑必备）</li>
-          <li class="opt">防蚊液、防晒霜</li>
-          <li class="opt">备胎（碎石路段易扎胎）</li>
-          <li class="opt">手机离线地图 / 路书</li>
-        </ul>
-        <p style="margin:12px 0 0;font-size:12.5px;color:var(--text-3)">车型建议：官方绿道用 XC/硬尾即可；三洲田、梅银穿越等野径建议 Trail/Enduro 齿胎；速降线务必 DH 车型 + 全盔护甲。</p>
+        <ul class="check" id="gearList"></ul>
+        <p style="margin:12px 0 0;font-size:12.5px;color:var(--text-3)" data-i18n="gearNote">车型建议：官方绿道用 XC/硬尾即可；三洲田、梅银穿越等野径建议 Trail/Enduro 齿胎；速降线务必 DH 车型 + 全盔护甲。</p>
       </div>
     </div>
   </section>
 
   <section id="videos">
-    <div class="sec-head"><h2>🎬 新手教学视频</h2><span class="sub">B站中文教程 + YouTube 英文频道，按平台分组</span></div>
-    <h3 style="margin:16px 0 12px;font-size:15px;color:#86efac">📺 B站 · 中文教程</h3>
+    <div class="sec-head"><h2 data-i18n="videoTitle">🎬 新手教学视频</h2><span class="sub" data-i18n="videoSub">B站中文教程 + YouTube 英文频道，按平台分组</span></div>
+    <h3 style="margin:16px 0 12px;font-size:15px;color:#86efac" data-i18n="biliHead">📺 B站 · 中文教程</h3>
     <div class="videos">
-      <a class="video" href="https://www.bilibili.com/video/av63029955/" target="_blank" rel="noopener noreferrer"><span class="vtag">B站 · 过弯</span><b>骑葩小课堂：又陡又急的弯怎么过</b><p>1 分钟一个知识点，跟随山地车公开赛车手学习陡急弯道的重心与走线。</p><span class="vgo">去 B 站观看 →</span></a>
-      <a class="video" href="https://search.bilibili.com/all?keyword=刘波新手骑行技巧" target="_blank" rel="noopener noreferrer"><span class="vtag">B站 · 系统课</span><b>刘波《新手骑行技巧》系列（12 课时）</b><p>国内最系统的中文控车教程：定车、上锁、刹车、跳跃、过弯逐条讲透；另有图文章节总结可对照。</p><span class="vgo">在 B 站搜索 →</span></a>
-      <a class="video" href="https://m.bilibili.com/opus/710502842099564562" target="_blank" rel="noopener noreferrer"><span class="vtag">B站 · 姿势</span><b>山地车正确骑行姿势入门</b><p>图解收腹、立骨盆、拱背与手肘弯曲的要点，讲清省力又不受伤的骑行姿势。</p><span class="vgo">查看图解 →</span></a>
-      <a class="video" href="https://m.bilibili.com/opus/398782469286513826" target="_blank" rel="noopener noreferrer"><span class="vtag">B站 · 下坡</span><b>安全第一！山路下坡这样骑</b><p>下坡重心后移、踏板保持水平、手指常备刹车；遇障碍不要急刹，渐进减速压过。</p><span class="vgo">查看要点 →</span></a>
-      <a class="video" href="https://www.bilibili.com/read/cv3947227" target="_blank" rel="noopener noreferrer"><span class="vtag">B站 · 爬坡</span><b>爬坡技巧运用大公开</b><p>把位运用、摇车动作与弯道路线选择：爬坡进攻弯道重心靠前，长远看线更省力。</p><span class="vgo">阅读教程 →</span></a>
+      <a class="video" href="https://www.bilibili.com/video/av63029955/" target="_blank" rel="noopener noreferrer"><span class="vtag" data-i18n="v1tag">B站 · 过弯</span><b data-i18n="v1title">骑葩小课堂：又陡又急的弯怎么过</b><p data-i18n="v1desc">1 分钟一个知识点，跟随山地车公开赛车手学习陡急弯道的重心与走线。</p><span class="vgo" data-i18n="v1go">去 B 站观看 →</span></a>
+      <a class="video" href="https://search.bilibili.com/all?keyword=刘波新手骑行技巧" target="_blank" rel="noopener noreferrer"><span class="vtag" data-i18n="v2tag">B站 · 系统课</span><b data-i18n="v2title">刘波《新手骑行技巧》系列（12 课时）</b><p data-i18n="v2desc">国内最系统的中文控车教程：定车、上锁、刹车、跳跃、过弯逐条讲透；另有图文章节总结可对照。</p><span class="vgo" data-i18n="v2go">在 B 站搜索 →</span></a>
+      <a class="video" href="https://m.bilibili.com/opus/710502842099564562" target="_blank" rel="noopener noreferrer"><span class="vtag" data-i18n="v3tag">B站 · 姿势</span><b data-i18n="v3title">山地车正确骑行姿势入门</b><p data-i18n="v3desc">图解收腹、立骨盆、拱背与手肘弯曲的要点，讲清省力又不受伤的骑行姿势。</p><span class="vgo" data-i18n="v3go">查看图解 →</span></a>
+      <a class="video" href="https://m.bilibili.com/opus/398782469286513826" target="_blank" rel="noopener noreferrer"><span class="vtag" data-i18n="v4tag">B站 · 下坡</span><b data-i18n="v4title">安全第一！山路下坡这样骑</b><p data-i18n="v4desc">下坡重心后移、踏板保持水平、手指常备刹车；遇障碍不要急刹，渐进减速压过。</p><span class="vgo" data-i18n="v4go">查看要点 →</span></a>
+      <a class="video" href="https://www.bilibili.com/read/cv3947227" target="_blank" rel="noopener noreferrer"><span class="vtag" data-i18n="v5tag">B站 · 爬坡</span><b data-i18n="v5title">爬坡技巧运用大公开</b><p data-i18n="v5desc">把位运用、摇车动作与弯道路线选择：爬坡进攻弯道重心靠前，长远看线更省力。</p><span class="vgo" data-i18n="v5go">阅读教程 →</span></a>
     </div>
-    <h3 style="margin:24px 0 12px;font-size:15px;color:#93c5fd">▶️ YouTube · English</h3>
+    <h3 style="margin:24px 0 12px;font-size:15px;color:#93c5fd" data-i18n="ytHead">▶️ YouTube · English</h3>
     <div class="videos">
-      <a class="video" href="https://www.youtube.com/@gmbn/videos" target="_blank" rel="noopener noreferrer"><span class="vtag en">YouTube · 频道</span><b>Global Mountain Bike Network</b><p>全球最大的山地车频道。新手入门先看《Top 5 Beginner Body Position Mistakes》。</p><span class="vgo">前往频道 →</span></a>
-      <a class="video" href="https://www.youtube.com/watch?v=9mS_AcB5taM" target="_blank" rel="noopener noreferrer"><span class="vtag en">YouTube · 姿势</span><b>Top 5 Beginner Body Position Mistakes</b><p>GMBN 讲解新手最常见的五个身体姿势错误：坐得太死、手肘僵直、视线过低等。</p><span class="vgo">观看视频 →</span></a>
-      <a class="video" href="https://www.youtube.com/watch?v=27n-xdbqZ6I" target="_blank" rel="noopener noreferrer"><span class="vtag en">YouTube · 过弯</span><b>5 Reasons You're Cornering Badly!</b><p>Rich Payne 从"别做什么"讲起：倾车幅度、刹车区选择、走线，把过弯拆成基本功。</p><span class="vgo">观看视频 →</span></a>
-      <a class="video" href="https://www.youtube.com/watch?v=nyR2MIEbSSM" target="_blank" rel="noopener noreferrer"><span class="vtag en">YouTube · 陡弯</span><b>Riding Steep Corners</b><p>前职业速降车手 Neil Donoghue 教陡坡弯道：身体位置、重心分配与视线管理。</p><span class="vgo">观看视频 →</span></a>
-      <a class="video" href="https://www.youtube.com/@mountainbikeacademy" target="_blank" rel="noopener noreferrer"><span class="vtag en">YouTube · 频道</span><b>Mountain Bike Academy</b><p>主打「用运动能力解决摔车问题」，新手向包括《The 12 Backwards MTB Basics for Beginners》。</p><span class="vgo">前往频道 →</span></a>
+      <a class="video" href="https://www.youtube.com/@gmbn/videos" target="_blank" rel="noopener noreferrer"><span class="vtag en" data-i18n="y1tag">YouTube · 频道</span><b>Global Mountain Bike Network</b><p data-i18n="y1desc">全球最大的山地车频道。新手入门先看《Top 5 Beginner Body Position Mistakes》。</p><span class="vgo" data-i18n="y1go">前往频道 →</span></a>
+      <a class="video" href="https://www.youtube.com/watch?v=9mS_AcB5taM" target="_blank" rel="noopener noreferrer"><span class="vtag en" data-i18n="y2tag">YouTube · 姿势</span><b>Top 5 Beginner Body Position Mistakes</b><p data-i18n="y2desc">GMBN 讲解新手最常见的五个身体姿势错误：坐得太死、手肘僵直、视线过低等。</p><span class="vgo" data-i18n="y2go">观看视频 →</span></a>
+      <a class="video" href="https://www.youtube.com/watch?v=27n-xdbqZ6I" target="_blank" rel="noopener noreferrer"><span class="vtag en" data-i18n="y3tag">YouTube · 过弯</span><b>5 Reasons You're Cornering Badly!</b><p data-i18n="y3desc">Rich Payne 从"别做什么"讲起：倾车幅度、刹车区选择、走线，把过弯拆成基本功。</p><span class="vgo" data-i18n="y3go">观看视频 →</span></a>
+      <a class="video" href="https://www.youtube.com/watch?v=nyR2MIEbSSM" target="_blank" rel="noopener noreferrer"><span class="vtag en" data-i18n="y4tag">YouTube · 陡弯</span><b>Riding Steep Corners</b><p data-i18n="y4desc">前职业速降车手 Neil Donoghue 教陡坡弯道：身体位置、重心分配与视线管理。</p><span class="vgo" data-i18n="y4go">观看视频 →</span></a>
+      <a class="video" href="https://www.youtube.com/@mountainbikeacademy" target="_blank" rel="noopener noreferrer"><span class="vtag en" data-i18n="y5tag">YouTube · 频道</span><b>Mountain Bike Academy</b><p data-i18n="y5desc">主打「用运动能力解决摔车问题」，新手向包括《The 12 Backwards MTB Basics for Beginners》。</p><span class="vgo" data-i18n="y5go">前往频道 →</span></a>
     </div>
   </section>
 
   <section id="etiquette">
-    <div class="sec-head"><h2>🤝 骑行礼仪与安全</h2><span class="sub">让山地车文化可持续</span></div>
+    <div class="sec-head"><h2 data-i18n="etiTitle">🤝 骑行礼仪与安全</h2><span class="sub" data-i18n="etiSub">让山地车文化可持续</span></div>
     <div class="card">
-      <ul class="check" style="grid-template-columns:1fr 1fr;gap:4px 24px">
-        <li>遇徒步者提前减速、响铃示意，主动让行</li>
-        <li>急弯陡坡减速慢行或下车推行（新规要求）</li>
-        <li>结伴骑行，把路线与预计返程告知家人</li>
-        <li>雨后 24 小时内避免骑野径，保护路面</li>
-        <li>不乱扔垃圾，带走自己的补给包装</li>
-        <li>不私自开辟新径、不破坏植被与排水沟</li>
-        <li>车辆只走允许骑行的路段，徒步径推行</li>
-        <li>越野前检查刹车、胎压与快拆/桶轴</li>
-      </ul>
+      <ul class="check" style="grid-template-columns:1fr 1fr;gap:4px 24px" id="etiList"></ul>
     </div>
   </section>
 
   <section id="gallery">
-    <div class="sec-head"><h2>📷 风光图集</h2><span class="sub">AI 生成示意图，实景请以现场为准</span></div>
+    <div class="sec-head"><h2 data-i18n="galTitle">📷 风光图集</h2><span class="sub" data-i18n="galSub">AI 生成示意图，实景请以现场为准</span></div>
     <div class="gallery">
-      <figure><img src="./assets/img/luotian.jpg" alt="森林骑行道" loading="lazy"/><figcaption>森林骑行道 · 树冠遮蔽下的「光斑走廊」（示意）</figcaption></figure>
-      <figure><img src="./assets/img/yantian.jpg" alt="滨海绿道" loading="lazy"/><figcaption>半山半海的滨海绿道 · 远眺盐田港（示意）</figcaption></figure>
-      <figure><img src="./assets/img/berm.jpg" alt="弯墙过弯" loading="lazy"/><figcaption>林道弯墙 · 压弯与甩尾的练习场（示意）</figcaption></figure>
+      <figure><img src="./assets/img/luotian.jpg" alt="Forest trail" loading="lazy"/><figcaption data-i18n="gal1">森林骑行道 · 树冠遮蔽下的「光斑走廊」（示意）</figcaption></figure>
+      <figure><img src="./assets/img/yantian.jpg" alt="Coastal greenway" loading="lazy"/><figcaption data-i18n="gal2">半山半海的滨海绿道 · 远眺盐田港（示意）</figcaption></figure>
+      <figure><img src="./assets/img/berm.jpg" alt="Berm cornering" loading="lazy"/><figcaption data-i18n="gal3">林道弯墙 · 压弯与甩尾的练习场（示意）</figcaption></figure>
     </div>
   </section>
 
@@ -374,57 +328,199 @@ footer li{margin:3px 0}
 
 <footer>
   <div class="wrap">
-    <h4>关于本文</h4>
+    <h4 data-i18n="footAbout">关于本文</h4>
     <div class="author-card">
       <span class="ava">H</span>
       <div>
         <b>Hugo</b>
-        <p>TrailHead 社区成员，常驻深圳的城市山地车骑手。本文为他们整理的《深圳山地车径报道》图文版，2026 年 10 月 19 日发布于 TrailHead · MTB Trail Community；站内同步发布了 9 条深圳路线（可在「发现」「地图」页查看）与一条社区更新。</p>
+        <p data-i18n="footAuthor">TrailHead 社区成员，常驻深圳的城市山地车骑手。本文为他们整理的《深圳山地车径报道》图文版，2026 年 10 月 19 日发布于 TrailHead · MTB Trail Community；站内同步发布了 9 条深圳路线（可在「发现」「地图」页查看）与一条社区更新。</p>
       </div>
     </div>
-    <h4>主要资料来源</h4>
-    <ol>
-      <li>《深圳市休闲骑行道管理规定（试行）》与《深圳市远足径管理规定》——深圳市城市管理和综合执法局，2026 年发布（深圳特区报 / 南方都市报 / 深圳晚报报道）。</li>
-      <li>罗田森林公园、雪竹径公园骑行道开放信息——读特新闻、深圳活动网、香港商报（2025 年报道）。</li>
-      <li>深圳山地越野赛道盘点——美骑网 Biketo《国内最详细的山地越野路线盘点（深圳篇）》（2017 年，历史资料）。</li>
-      <li>深圳骑行路线指引与两步路 18 条精选骑行路书、盐田绿道与深圳湾骑行信息（2025 年）。</li>
-      <li>深圳 200+ 公里休闲骑行道建设进展——《深圳这 3 条骑行道》深圳活动网（2025 年 8 月数据）。</li>
-    </ol>
-    <p class="fine">免责声明：本页内容由 TrailHead 社区于 2026 年 10 月整理，供参考。路线长度、爬升与开放状态可能随季节与管理调整变化，出发前请通过「深i绿道」小程序与「i深圳」APP 预约查询最新规定，以现场标识为准。骑行有风险，请量力而行、佩戴护具。页面插图由 AI 生成，仅作示意。</p>
-    <p style="margin-top:14px"><a href="./#/discover">← 返回 TrailHead 发现更多路线</a></p>
+    <h4 data-i18n="footSrc">主要资料来源</h4>
+    <ol id="srcList"></ol>
+    <p class="fine" data-i18n="footFine">免责声明：本页内容由 TrailHead 社区于 2026 年 10 月整理，供参考。路线长度、爬升与开放状态可能随季节与管理调整变化，出发前请通过「深i绿道」小程序与「i深圳」APP 预约查询最新规定，以现场标识为准。骑行有风险，请量力而行、佩戴护具。页面插图由 AI 生成，仅作示意。</p>
+    <p style="margin-top:14px"><a href="./#/discover" data-i18n="footBack">← 返回 TrailHead 发现更多路线</a></p>
   </div>
 </footer>
 
 <script>
 const SITE = location.origin + location.pathname.replace(/[^/]*$/, '');
+let IS_EN = false;
+try { IS_EN = localStorage.getItem('trailhead_locale') === 'en'; } catch(e){}
+
+const I18N = {
+  zh: {
+    brand:'深圳山地车径指南', brandSub:'· TrailHead MTB 社区', back:'← 返回 TrailHead',
+    badge:'📥 报道 · 2026 年 10 月 19 日', heroTitle:'深圳山地车径完全指南',
+    heroDesc:'从官方便捷骑行道到山林野径，从入门环湖到 450 米爬坡拉练——一座山海连城的城市，藏着华南最密集的城市山地车资源。本页由 TrailHead 社区整理，点击卡片可跳转到站点内的路线详情页。',
+    bylineMeta:'TrailHead 社区 · 发布于 2026-10-19', communityLink:'社区动态 →',
+    s1:'已建成休闲骑行道（截至 2025 年底）', s2:'全市公园总数', s3:'「鹏城万里」多层次步道总里程', s4:'骑行驿站（含前海骑行服务中心）',
+    rulesTitle:'📜 2026 年新规速览', rulesSub:'深圳首次为骑行道与远足径立规',
+    tagOk:'可骑', rule1Title:'《深圳市休闲骑行道管理规定（试行）》',
+    r11:'2026 年 8 月 1 日起施行，有效期三年。', r12b:'禁入', r12:'：机动车（含摩托车）与电动自行车等载具。',
+    r13b:'九类禁止行为', r13:'：酒后骑行、逆向骑行、扶身并行、单手/双手离把、追逐曲折竞驶、牵引攀扶、违规载人、牵引宠物、擅设障碍占道。',
+    r14:'急弯、陡坡等高风险路段及人流密集区，须按标识', r14b:'减速慢行或下车推行', r14c:'。', r15:'各骑行道明确开放时间，出入口设有公告牌。',
+    tagNo:'禁骑', rule2Title:'《深圳市远足径管理规定》', r21:'2026 年 8 月 10 日起施行。',
+    r22:'远足径（徒步径）明确', r22b:'禁止擅自骑行自行车、电动车、摩托车', r22c:'等八类行为之一。',
+    r23:'严禁携带火种上山、破坏野生动植物、擅自进入未开放区域。',
+    r24:'换句话说：', r24b:'徒步径不能骑车', r24c:'——山地越野请选择官方开放的骑行道或明确允许骑行的路段。',
+    r25:'查询可骑绿道：微信小程序「深i绿道」→ 选择「可骑行」。',
+    trailsTitle:'🚵 精选路线', trailsSub:'点击卡片查看站点详情页（含地图与路况）',
+    dhTitle:'⛰️ 经典山地越野与速降赛道', dhSub:'深圳老骑友心中的“野径地图”',
+    dhWarn:'⚠️ 合规提示：以下赛道多为民间车友多年开辟或历史资料（最早整理于 2017 年），部分位于郊野公园或徒步径范围——按 2026 年新规徒步径禁止骑行。出发前请以现场公告牌和管理部门要求为准，禁止骑行的路段请勿进入或推行通过。',
+    profileTitle:'📈 代表性路线海拔剖面', profileSub:'示意剖面，供强度预估参考',
+    p1Title:'罗田森林公园骑行环线 · 10 km / 累计爬升约 200 m', p1Cap:'连续起伏的森林环线：急弯与陡坡交替，限速 15 km/h，靠控车与节奏取胜。',
+    p2Title:'三洲田绿道爬坡线 · 20 km / 累计爬升约 450 m', p2Cap:'深圳经典爬坡拉练：前 12 km 持续上坡，过水库后进入山脊起伏段，最后长放坡下山。',
+    p3Title:'梅林山—银湖山郊野径穿越 · 约 20 km / 累计爬升约 380 m', p3Cap:'两次主要翻越：梅林山北坡热身后登山脊线，银湖山速降 4 km 后沿绿道平路收尾。',
+    seasonTitle:'🌤️ 季节与时段', seasonSub:'深圳亚热带海洋性气候的骑行日历',
+    sea1t:'🌸 春（3–5 月）', sea1:'最佳季节之一。气温舒适，杜鹃与风铃木盛放；偶有回南天，石板路和树根湿滑，注意降低胎压、预留刹车距离。',
+    sea2t:'☀️ 夏（6–9 月）', sea2:'高温高湿，建议清晨 6–9 点或傍晚 17 点后出发，避开正午暴晒；沿海线（深圳湾、盐田）傍晚海风最舒服。', sea2w:'⚠️ 台风季：关注深圳天气预警，雨后山区路段易塌方、湿滑。',
+    sea3t:'🍂 秋（10–12 月）', sea3:'全年最佳。干爽凉爽、能见度高，是三洲田爬坡与山脊穿越的黄金窗口；罗田森林公园秋色最浓。',
+    sea4t:'❄️ 冬（1–2 月）', sea4:'温和少雨，午后 12–16 点体感最佳；清晨山区可能有雾，夜骑务必配前后灯与反光装备。',
+    gearTitle:'🎒 装备清单', gearSub:'按路线类型自取所需',
+    gearNote:'车型建议：官方绿道用 XC/硬尾即可；三洲田、梅银穿越等野径建议 Trail/Enduro 齿胎；速降线务必 DH 车型 + 全盔护甲。',
+    videoTitle:'🎬 新手教学视频', videoSub:'B站中文教程 + YouTube 英文频道，按平台分组', biliHead:'📺 B站 · 中文教程', ytHead:'▶️ YouTube · English',
+    v1tag:'B站 · 过弯', v1title:'骑葩小课堂：又陡又急的弯怎么过', v1desc:'1 分钟一个知识点，跟随山地车公开赛车手学习陡急弯道的重心与走线。', v1go:'去 B 站观看 →',
+    v2tag:'B站 · 系统课', v2title:'刘波《新手骑行技巧》系列（12 课时）', v2desc:'国内最系统的中文控车教程：定车、上锁、刹车、跳跃、过弯逐条讲透；另有图文章节总结可对照。', v2go:'在 B 站搜索 →',
+    v3tag:'B站 · 姿势', v3title:'山地车正确骑行姿势入门', v3desc:'图解收腹、立骨盆、拱背与手肘弯曲的要点，讲清省力又不受伤的骑行姿势。', v3go:'查看图解 →',
+    v4tag:'B站 · 下坡', v4title:'安全第一！山路下坡这样骑', v4desc:'下坡重心后移、踏板保持水平、手指常备刹车；遇障碍不要急刹，渐进减速压过。', v4go:'查看要点 →',
+    v5tag:'B站 · 爬坡', v5title:'爬坡技巧运用大公开', v5desc:'把位运用、摇车动作与弯道路线选择：爬坡进攻弯道重心靠前，长远看线更省力。', v5go:'阅读教程 →',
+    y1tag:'YouTube · 频道', y1desc:'全球最大的山地车频道。新手入门先看《Top 5 Beginner Body Position Mistakes》。', y1go:'前往频道 →',
+    y2tag:'YouTube · 姿势', y2desc:'GMBN 讲解新手最常见的五个身体姿势错误：坐得太死、手肘僵直、视线过低等。', y2go:'观看视频 →',
+    y3tag:'YouTube · 过弯', y3desc:'Rich Payne 从"别做什么"讲起：倾车幅度、刹车区选择、走线，把过弯拆成基本功。', y3go:'观看视频 →',
+    y4tag:'YouTube · 陡弯', y4desc:'前职业速降车手 Neil Donoghue 教陡坡弯道：身体位置、重心分配与视线管理。', y4go:'观看视频 →',
+    y5tag:'YouTube · 频道', y5desc:'主打「用运动能力解决摔车问题」，新手向包括《The 12 Backwards MTB Basics for Beginners》。', y5go:'前往频道 →',
+    etiTitle:'🤝 骑行礼仪与安全', etiSub:'让山地车文化可持续',
+    galTitle:'📷 风光图集', galSub:'AI 生成示意图，实景请以现场为准',
+    gal1:'森林骑行道 · 树冠遮蔽下的「光斑走廊」（示意）', gal2:'半山半海的滨海绿道 · 远眺盐田港（示意）', gal3:'林道弯墙 · 压弯与甩尾的练习场（示意）',
+    footAbout:'关于本文', footAuthor:'TrailHead 社区成员，常驻深圳的城市山地车骑手。本文为他们整理的《深圳山地车径报道》图文版，2026 年 10 月 19 日发布于 TrailHead · MTB Trail Community；站内同步发布了 9 条深圳路线（可在「发现」「地图」页查看）与一条社区更新。',
+    footSrc:'主要资料来源', footFine:'免责声明：本页内容由 TrailHead 社区于 2026 年 10 月整理，供参考。路线长度、爬升与开放状态可能随季节与管理调整变化，出发前请通过「深i绿道」小程序与「i深圳」APP 预约查询最新规定，以现场标识为准。骑行有风险，请量力而行、佩戴护具。页面插图由 AI 生成，仅作示意。', footBack:'← 返回 TrailHead 发现更多路线',
+    chips:{all:'全部',official:'官方骑行道',wild:'山林野径',climb:'爬坡拉练',beginner:'新手友好',advanced:'有挑战'},
+    diff:{beginner:'入门',intermediate:'进阶',advanced:'高级',expert:'专家'},
+    climb:'爬升', viewDetail:'查看详情 →', open:'开放', caution:'注意', closed:'关闭',
+    gearItems:['头盔（速降建议全盔）','骑行眼镜（防虫防砂）','水袋背包 ≥1.5L','补胎工具 + 便携打气筒','全指手套、护膝','能量胶 / 能量棒','护肘、护甲（速降线）','运动相机（记录压弯）','前后灯（夜骑必备）','防蚊液、防晒霜','备胎（碎石路段易扎胎）','手机离线地图 / 路书'],
+    etiItems:['遇徒步者提前减速、响铃示意，主动让行','急弯陡坡减速慢行或下车推行（新规要求）','结伴骑行，把路线与预计返程告知家人','雨后 24 小时内避免骑野径，保护路面','不乱扔垃圾，带走自己的补给包装','不私自开辟新径、不破坏植被与排水沟','车辆只走允许骑行的路段，徒步径推行','越野前检查刹车、胎压与快拆/桶轴'],
+    sources:['《深圳市休闲骑行道管理规定（试行）》与《深圳市远足径管理规定》——深圳市城市管理和综合执法局，2026 年发布（深圳特区报 / 南方都市报 / 深圳晚报报道）。','罗田森林公园、雪竹径公园骑行道开放信息——读特新闻、深圳活动网、香港商报（2025 年报道）。','深圳山地越野赛道盘点——美骑网 Biketo《国内最详细的山地越野路线盘点（深圳篇）》（2017 年，历史资料）。','深圳骑行路线指引与两步路 18 条精选骑行路书、盐田绿道与深圳湾骑行信息（2025 年）。','深圳 200+ 公里休闲骑行道建设进展——《深圳这 3 条骑行道》深圳活动网（2025 年 8 月数据）。'],
+    dhData:[
+      ['银湖后山赛道','罗湖区 · 深圳最早速降赛道','由早期车队开发，因著名的“锁骨台”闻名，临近香港，曾吸引大批速降高手，也是道卡斯速降联赛赛道之一。','DH'],
+      ['马峦山赛道','龙岗区 · 深圳第二条速降赛道','长约 800 余米、落差约 170 米，综合路况丰富且偏陡，曾举办道卡斯速降赛，练习时请务必控制速度、结伴同行。','Enduro,DH'],
+      ['喜德盛山地车基地','光明区 · 公明','全长约 5.5 公里的 XC/Trail 级赛道，由亚洲车神廖武雄团队规划设计；土质松软，多巨石、碎石与树根，爬坡路段不少，对控车要求高。','XC,Trail'],
+      ['大运赛道','龙岗区 · 大运片区','距离较短，上半段开阔、连续 S 弯加飞包，下半段为高速林道，是深圳速降联赛指定赛道之一，XC 到 DH 皆可玩。','XC,DH'],
+      ['大井山赛道','宝安区','从普通上山路成长为深圳周末人气练车场，设有大抛台与压弯墙，是练甩尾与压弯的好去处，曾举办深圳速降联赛。','Enduro,DH'],
+      ['观澜湖山地赛道','龙华区 · 观澜湖乡村俱乐部','5A 级景区内打造的 10 公里专业赛道，平均宽 3 米，采用“之”字形设计与高低难度交替，是中国首条会员制全封闭越野赛道（骑行需报名申请）。','XC,Trail'],
+      ['无敌山赛道','龙岗区','拥有连续弯墙与不同高度的飞包，可玩性和可塑性极高，曾有多位香港顶级车手在此开班授课，现为广东速降联赛赛道之一。','DH'],
+      ['塘朗山赛道','南山区','下坡全程约 1 公里，专为弯道与连续小跳台设计，难度不高，是初学 Enduro/DH 的经典入门线，也曾是深圳速降联赛赛道。','XC,DH'],
+      ['梅林后山 · 水库','福田区','相对小众的越野路线，设有弯墙，路线崎岖、树根与石块交错，适合往返刷线练控车与平衡，建议结伴骑行。','XC,DH']
+    ]
+  },
+  en: {
+    brand:'Shenzhen MTB Guide', brandSub:'· TrailHead MTB Community', back:'← Back to TrailHead',
+    badge:'📥 Guide · October 19, 2026', heroTitle:'The Complete Shenzhen MTB Trail Guide',
+    heroDesc:'From convenient official greenways to forest singletrack, from easy lakeside laps to 450 m climbing sessions — a city of mountains and sea hides South China’s densest urban MTB resources. Compiled by the TrailHead community; tap a card to open its route detail page.',
+    bylineMeta:'TrailHead Community · Published 2026-10-19', communityLink:'Community →',
+    s1:'Recreational greenways built (by end 2025)', s2:'Parks citywide', s3:'Total length of the "Pengcheng Wanli" trail network', s4:'Cycling stations (incl. Qianhai service center)',
+    rulesTitle:'📜 2026 Rules at a Glance', rulesSub:'Shenzhen regulates cycling and hiking trails for the first time',
+    tagOk:'Ride allowed', rule1Title:'Shenzhen Recreational Greenway Management Rules (Trial)',
+    r11:'Effective August 1, 2026, valid for three years.', r12b:'No entry', r12:' for motor vehicles (incl. motorcycles) and e-bikes.',
+    r13b:'Nine prohibited acts', r13:' : riding under the influence, wrong-way riding, riding abreast, no-hands riding, weaving racing, towing/clinging, illegal passenger carrying, towing pets, and placing obstacles.',
+    r14:'On sharp corners, steep sections and crowded areas, you must', r14b:'slow down or dismount and walk', r14c:'.', r15:'Each greenway posts opening hours with notice boards at entrances.',
+    tagNo:'No riding', rule2Title:'Shenzhen Hiking Trail Management Rules', r21:'Effective August 10, 2026.',
+    r22:'Hiking trails explicitly', r22b:'prohibit riding bicycles, e-bikes and motorcycles', r22c:' among eight prohibited acts.',
+    r23:'Open flames, harming wildlife and entering closed areas are strictly forbidden.',
+    r24:'In short: ', r24b:'no riding on hiking trails', r24c:' — for off-road riding use official open cycling trails or sections clearly permitting bikes.',
+    r25:'Find rideable greenways: WeChat mini-app "Shen i Greenway" → filter "Rideable".',
+    trailsTitle:'🚵 Featured Routes', trailsSub:'Tap a card for the detail page (map & trail conditions)',
+    dhTitle:'⛰️ Classic Off-Road & Downhill Tracks', dhSub:'The "wild trail map" in local riders’ minds',
+    dhWarn:'⚠️ Compliance note: these tracks were mostly developed by local riders over years or come from historical records (earliest compiled in 2017); some lie in country parks or hiking-trail areas — under the 2026 rules, riding on hiking trails is prohibited. Check on-site notice boards and follow management requirements before riding; do not enter or ride sections where cycling is banned.',
+    profileTitle:'📈 Representative Elevation Profiles', profileSub:'Illustrative profiles for effort estimation',
+    p1Title:'Luotian Forest Park Loop · 10 km / ~200 m gain', p1Cap:'Rolling forest loop with tight corners and steep pitches; 15 km/h speed limit — technique and pacing win here.',
+    p2Title:'Sanzantian Greenway Climb · 20 km / ~450 m gain', p2Cap:'Shenzhen’s classic climbing workout: 12 km steady ascent, then ridgeline rollers after the reservoir, finishing with a long descent.',
+    p3Title:'Meilin–Yinhu Mountain Traverse · ~20 km / ~380 m gain', p3Cap:'Two main climbs: warm up on Meilin’s north slope to the ridge, then a 4 km Yinhu descent and flat greenway finish.',
+    seasonTitle:'🌤️ Seasons & Timing', seasonSub:'A riding calendar for Shenzhen’s subtropical maritime climate',
+    sea1t:'🌸 Spring (Mar–May)', sea1:'One of the best seasons: mild temps, azaleas and trumpet trees in bloom. Occasional humid "return south" days make stone paths and roots slick — lower tire pressure and allow extra braking distance.',
+    sea2t:'☀️ Summer (Jun–Sep)', sea2:'Hot and humid; ride early (6–9am) or after 5pm to avoid midday sun. Coastal routes (Shenzhen Bay, Yantian) have the pleasantest evening sea breeze.', sea2w:'⚠️ Typhoon season: watch weather alerts; mountain sections can slip or wash out after rain.',
+    sea3t:'🍂 Autumn (Oct–Dec)', sea3:'The best of the year: dry, cool and clear — prime time for Sanzantian climbs and ridge traverses. Luotian Forest Park shows its best autumn colors.',
+    sea4t:'❄️ Winter (Jan–Feb)', sea4:'Mild and dry; 12–16pm feels best. Mountain mornings can be foggy — night riders must run front/rear lights and reflective gear.',
+    gearTitle:'🎒 Gear Checklist', gearSub:'Take what your route calls for',
+    gearNote:'Bike choice: XC/hardtail is fine for official greenways; Trail/Enduro with knobby tires for wild trails like Sanzantian and Meilin–Yinhu; DH bike plus full-face helmet and armor for downhill lines.',
+    videoTitle:'🎬 Beginner Tutorial Videos', videoSub:'Bilibili Chinese tutorials + YouTube English channels, grouped by platform', biliHead:'📺 Bilibili · Chinese Tutorials', ytHead:'▶️ YouTube · English',
+    v1tag:'Bilibili · Cornering', v1title:'Qipa Class: how to corner steep and tight turns', v1desc:'One tip per minute — learn weight shift and line choice on steep tight corners with a national downhill racer.', v1go:'Watch on Bilibili →',
+    v2tag:'Bilibili · Full course', v2title:'Liu Bo’s Beginner Riding Skills (12 lessons)', v2desc:'The most systematic Chinese bike-control course: track stands, clipless, braking, jumps and cornering step by step, with chapter summaries.', v2go:'Search on Bilibili →',
+    v3tag:'Bilibili · Position', v3title:'Intro to Correct MTB Riding Position', v3desc:'Illustrated guide to core posture: core engaged, neutral pelvis, arched back and bent elbows — efficient and injury-free.', v3go:'View guide →',
+    v4tag:'Bilibili · Descending', v4title:'Safety First! How to Ride Downhill', v4desc:'Shift weight back, keep pedals level, fingers on the brake; ease off before obstacles instead of grabbing the brakes.', v4go:'View tips →',
+    v5tag:'Bilibili · Climbing', v5title:'Climbing Techniques Explained', v5desc:'Hand positions, out-of-saddle technique and corner line choice: shift weight forward on climbing corners and look ahead to save effort.', v5go:'Read tutorial →',
+    y1tag:'YouTube · Channel', y1desc:'The world’s largest MTB channel. Beginners should start with "Top 5 Beginner Body Position Mistakes".', y1go:'Visit channel →',
+    y2tag:'YouTube · Position', y2desc:'GMBN covers the five most common beginner body-position mistakes: sitting too far back, locked elbows, looking down and more.', y2go:'Watch video →',
+    y3tag:'YouTube · Cornering', y3desc:'Rich Payne starts with "what not to do": lean angle, braking zones and line choice — cornering broken into fundamentals.', y3go:'Watch video →',
+    y4tag:'YouTube · Steep turns', y4desc:'Ex-pro downhill racer Neil Donoghue teaches steep corners: body position, weight distribution and vision.', y4go:'Watch video →',
+    y5tag:'YouTube · Channel', y5desc:'Focused on solving crashes through movement skills; beginner-friendly videos including "The 12 Backwards MTB Basics for Beginners".', y5go:'Visit channel →',
+    etiTitle:'🤝 Trail Etiquette & Safety', etiSub:'Keep MTB culture sustainable',
+    galTitle:'📷 Scenery Gallery', galSub:'AI-generated illustrations; actual scenery may differ',
+    gal1:'Forest greenway · a "light corridor" under the canopy (illustration)', gal2:'Coastal greenway between hill and sea · overlooking Yantian port (illustration)', gal3:'Forest berm · a practice ground for carving and sliding (illustration)',
+    footAbout:'About This Guide', footAuthor:'A TrailHead community member and Shenzhen-based urban MTB rider. This is the illustrated edition of their "Shenzhen MTB Trails Report", published on TrailHead · MTB Trail Community on October 19, 2026; 9 Shenzhen routes and a community update were also posted on the site (see Discover and Map).',
+    footSrc:'Key Sources', footFine:'Disclaimer: compiled by the TrailHead community in October 2026 for reference only. Route lengths, elevation and open status may change with seasons and management; check the "Shen i Greenway" mini-app and "i Shenzhen" app for the latest rules before riding, and follow on-site signs. Riding carries risk — ride within your limits and wear protection. Illustrations are AI-generated and for reference only.', footBack:'← Back to TrailHead to explore more routes',
+    chips:{all:'All',official:'Official greenway',wild:'Forest singletrack',climb:'Climb training',beginner:'Beginner friendly',advanced:'Challenging'},
+    diff:{beginner:'Beginner',intermediate:'Intermediate',advanced:'Advanced',expert:'Expert'},
+    climb:'Gain', viewDetail:'View details →', open:'Open', caution:'Caution', closed:'Closed',
+    gearItems:['Helmet (full-face for downhill)','Riding glasses (bugs & dust)','Hydration pack ≥1.5L','Tube repair kit + mini pump','Full-finger gloves, knee pads','Energy gel / bar','Elbow guards, body armor (DH)','Action camera (recording corners)','Front/rear lights (night riding)','Insect repellent, sunscreen','Spare tube (thorns on gravel)','Offline map / route notes'],
+    etiItems:['Slow down, ring your bell and yield to hikers','Slow down or dismount on sharp corners and steep slopes (required)','Ride with a partner; share your route and ETA with family','Avoid wild trails for 24h after rain to protect the surface','Pack out your trash and snack wrappers','Do not cut new trails or damage plants and drainage','Ride only where cycling is allowed; walk on hiking trails','Check brakes, tire pressure and quick-release/thru-axle before riding'],
+    sources:['Shenzhen Recreational Greenway Management Rules (Trial) and Shenzhen Hiking Trail Management Rules — Shenzhen Urban Management and Law Enforcement Bureau, 2026 (reported by Shenzhen Special Zone Daily / Southern Metropolis Daily / Shenzhen Evening News).','Opening info for Luotian Forest Park and Xuezhujing Park greenways — Dute News, Shenzhen Activity Net, Hong Kong Commercial Daily (2025).','Shenzhen off-road track roundup — Biketo "Most Detailed Off-Road Route Roundup in China (Shenzhen)" (2017, historical).','Shenzhen riding route guides and Two-Step Road’s 18 selected route notes, Yantian greenway and Shenzhen Bay info (2025).','Shenzhen 200+ km greenway construction progress — "Three Greenways in Shenzhen", Shenzhen Activity Net (Aug 2025 data).'],
+    dhData:[
+      ['Yinhu Backhill Track','Luohu · Shenzhen’s earliest DH track','Developed by early riding crews, famous for the "collarbone jump"; near Hong Kong, once drew top downhillers and was a Dasheng DH league venue.','DH'],
+      ['Maluan Mountain Track','Longgang · Shenzhen’s second DH track','About 800 m long with ~170 m drop; varied, steep terrain. Hosted the Dasheng DH race — control your speed and ride with a partner.','Enduro,DH'],
+      ['Xidesheng MTB Base','Guangming · Gongming','A roughly 5.5 km XC/Trail course designed by racer Liao Wuxiong’s team; soft soil, boulders, gravel and roots with plenty of climbing — demanding bike control.','XC,Trail'],
+      ['Dayun Track','Longgang · Dayun area','Short course: open upper section with S-turns and jumps, fast forest lower section. A designated Shenzhen DH league track, rideable from XC to DH.','XC,DH'],
+      ['Dajingshan Track','Bao’an','Grew from a plain climbing road into a popular weekend practice spot, with a large jump and a berm — great for drifting and carving; hosted the Shenzhen DH league.','Enduro,DH'],
+      ['Mission Hills Resort Track','Longhua · Mission Hills Club','A 10 km pro trail in a 5A scenic area, averaging 3 m wide with zig-zag design and alternating difficulty — China’s first members-only fully enclosed off-road course (advance booking needed).','XC,Trail'],
+      ['Wudishan Track','Longgang','Continuous berms and jumps of varying heights make it highly playable; top HK riders have coached here, and it is now a Guangdong DH league track.','DH'],
+      ['Tanglang Mountain Track','Nanshan','A ~1 km downhill built for corners and small jumps; low difficulty and a classic intro to Enduro/DH, also a former Shenzhen DH league track.','XC,DH'],
+      ['Meilin Backhill · Reservoir','Futian','A lesser-known off-road route with berms, rough roots and rocks — great for repeated laps to practice control and balance; ride with a partner.','XC,DH']
+    ]
+  }
+};
+const T = IS_EN ? I18N.en : I18N.zh;
+document.documentElement.lang = IS_EN ? 'en' : 'zh-CN';
+document.title = IS_EN ? 'Shenzhen MTB Guide · Hugo · TrailHead MTB' : '深圳山地车径报道 · Hugo · TrailHead MTB 社区';
+
+document.querySelectorAll('[data-i18n]').forEach(function(el){
+  var key = el.getAttribute('data-i18n');
+  if (T[key] !== undefined) el.textContent = T[key];
+});
+
 const TRAILS = [
-  {id:"6ad61eb24042004a0bc35841", name:"罗田森林公园骑行环线", area:"宝安区 · 燕罗街道（深莞交界）", type:"official", diff:3, diffKey:"intermediate", km:"10 km", ele:"≈200 m", surf:"沥青骑行道", stars:"★★★", status:"open", statusText:"开放（需 i深圳 预约）", img:"./assets/img/luotian.jpg", g:["#15803d","#065f46"],
-   desc:"深圳唯一省级森林公园的 10 公里官方骑行道，「一环二路三入口」：深林路单向环线限速 15km/h，枫林双径双向限速 10km/h。起伏大、急弯多，穿越原始森林串联月亮湖与知青林，被骑友称为深圳西北部的森林秘境。"},
-  {id:"6ad61eb24042004a0bc35842", name:"雪竹径公园环湖骑行道", area:"龙岗区 · 坂田街道", type:"official", diff:1, diffKey:"beginner", km:"7.5 km", ele:"≈120 m", surf:"沥青（宽 5 m）", stars:"★", status:"open", statusText:"平日 7:00–22:00", img:null, g:["#0891b2","#0e7490"],
-   desc:"依托托坑水库与山体的官方骑行道，5 米宽平整沥青，起伏和缓、标识清晰，适合新手与家庭骑游，可赏水库碧波与紫花风铃木，也是坂田片区的日常锻炼线。"},
-  {id:"6ad61eb24042004a0bc35843", name:"盐田海滨绿道", area:"盐田区 · 海鲜街—大梅沙", type:"official", diff:2, diffKey:"intermediate", km:"6 km", ele:"≈90 m", surf:"铺装绿道", stars:"★★", status:"open", statusText:"全天开放", img:"./assets/img/yantian.jpg", g:["#0369a1","#0c4a6e"],
-   desc:"经典「半山半海」绿道，从盐田海鲜食街骑向大梅沙海滨公园，沿途观景平台与补给点齐全，可远眺盐田港。部分陡坡需推行，折叠车可从地铁盐田墟站直接进入。"},
-  {id:"6ad61eb24042004a0bc35844", name:"深圳湾滨海休闲骑行道", area:"南山区 · 深圳湾公园", type:"official", diff:1, diffKey:"beginner", km:"16 km", ele:"≈20 m", surf:"滨海铺装路", stars:"★", status:"open", statusText:"开放", img:null, g:["#0284c7","#7dd3fc"],
-   desc:"从深圳湾公园沿海骑行至 K11 ECOAST，串联人才公园、女娲滨海公园等，一路海风与天际线。全程平坦、设施完善，适合亲子与入门，周末人多注意避让。"},
-  {id:"6ad61eb24042004a0bc35845", name:"大顶岭绿道 · 虹桥公园环线", area:"光明区", type:"official", diff:2, diffKey:"intermediate", km:"10.4 km", ele:"≈180 m", surf:"铺装绿道", stars:"★★", status:"caution", statusText:"仅工作日开放", img:null, g:["#b91c1c","#7f1d1d"],
-   desc:"光明小镇标志环线：红色空中虹桥与悬桥、探桥、浮桥串联田园山林，连续爬坡有强度。注意周末与节假日禁止骑行，桥体台阶需推行一小段。"},
-  {id:"6ad61eb24042004a0bc35846", name:"三洲田绿道爬坡线", area:"盐田区 / 坪山区 · 三洲田", type:"climb", diff:3, diffKey:"advanced", km:"20 km", ele:"≈450 m", surf:"盘山公路+绿道", stars:"★★★", status:"open", statusText:"开放", img:null, g:["#4d7c0f","#365314"],
-   desc:"深圳经典爬坡练兵线，累计爬升约 450 米，串联谭仙公庙与庚子革命首义雕塑公园，天气好时可俯瞰东部华侨城峡谷与梅沙尖。补给点少，务必带足水。"},
-  {id:"6ad61eb24042004a0bc35847", name:"梅林山—银湖山郊野径穿越", area:"福田区 / 罗湖区", type:"wild", diff:3, diffKey:"advanced", km:"18–22 km", ele:"≈380 m", surf:"石板路 / 土路", stars:"★★★", status:"caution", statusText:"部分路段受管控", img:"./assets/img/hero.jpg", g:["#7c2d12","#431407"],
-   desc:"被低估的山林穿越线：梅林水库出发翻山脊线入银湖山，同瞰福田 CBD 与银湖谷地。石板路与碎石颠簸感强，雨季湿滑。郊野径以现场标识为准，禁骑路段务必推行。"},
-  {id:"6ad61eb24042004a0bc35848", name:"凤凰山绿道环线", area:"宝安区 · 福永街道", type:"official", diff:2, diffKey:"intermediate", km:"9 km", ele:"≈160 m", surf:"沙石 + 绿道", stars:"★★", status:"open", statusText:"开放", img:null, g:["#a16207","#713f12"],
-   desc:"前半爬坡、后半放坡的 9 公里环线，途经凤凰古寺与客家古村。凤凰山绿道曾办山地车全国挑战赛，后山沙石缓坡是 XC 练控车的传统场地。"},
-  {id:"6ad61eb24042004a0bc35849", name:"银湖山绿道（南门—北门）", area:"罗湖区 / 龙岗区", type:"official", diff:2, diffKey:"intermediate", km:"11 km", ele:"≈270 m", surf:"铺装绿道", stars:"★★", status:"open", statusText:"开放", img:null, g:["#166534","#14532d"],
-   desc:"依山而建的 11 公里绿道，缓坡与急转陡坡交替，多个观景平台可俯瞰平安金融中心等地标。部分砂石路段建议使用山地车，注意刹车性能。"},
+  {id:"6ad61eb24042004a0bc35841", name:"罗田森林公园骑行环线", enName:"Luotian Forest Park Loop", area:"宝安区 · 燕罗街道（深莞交界）", enArea:"Bao’an · Yanluo (Shenzhen–Dongguan border)", type:"official", diffKey:"intermediate", km:"10 km", ele:"≈200 m", enSurf:"Asphalt greenway", surf:"沥青骑行道", stars:"★★★", status:"open", statusText:"开放（需 i深圳 预约）", enStatus:"Open (i Shenzhen booking)", img:"./assets/img/luotian.jpg", g:["#15803d","#065f46"],
+   desc:"深圳唯一省级森林公园的 10 公里官方骑行道，「一环二路三入口」：深林路单向环线限速 15km/h，枫林双径双向限速 10km/h。起伏大、急弯多，穿越原始森林串联月亮湖与知青林，被骑友称为深圳西北部的森林秘境。",
+   enDesc:"A 10 km official greenway in Shenzhen’s only provincial forest park: a one-way 15 km/h loop plus two two-way 10 km/h paths. Rolling with tight corners through pristine forest, linking Moon Lake and the Educated Youth Grove — called the forest hideaway of northwest Shenzhen."},
+  {id:"6ad61eb24042004a0bc35842", name:"雪竹径公园环湖骑行道", enName:"Xuezhujing Park Lakeside Greenway", area:"龙岗区 · 坂田街道", enArea:"Longgang · Bantian", type:"official", diffKey:"beginner", km:"7.5 km", ele:"≈120 m", enSurf:"Asphalt (5 m wide)", surf:"沥青（宽 5 m）", stars:"★", status:"open", statusText:"平日 7:00–22:00", enStatus:"Weekdays 7:00–22:00", img:null, g:["#0891b2","#0e7490"],
+   desc:"依托托坑水库与山体的官方骑行道，5 米宽平整沥青，起伏和缓、标识清晰，适合新手与家庭骑游，可赏水库碧波与紫花风铃木，也是坂田片区的日常锻炼线。",
+   enDesc:"An official greenway around Tuokeng Reservoir: smooth 5 m asphalt, gentle rollers and clear signs — ideal for beginners and families, with reservoir views and blooming trumpet trees; a daily exercise route for Bantian."},
+  {id:"6ad61eb24042004a0bc35843", name:"盐田海滨绿道", enName:"Yantian Coastal Greenway", area:"盐田区 · 海鲜街—大梅沙", enArea:"Yantian · Seafood Street–Dameisha", type:"official", diffKey:"intermediate", km:"6 km", ele:"≈90 m", enSurf:"Paved greenway", surf:"铺装绿道", stars:"★★", status:"open", statusText:"全天开放", enStatus:"Open all day", img:"./assets/img/yantian.jpg", g:["#0369a1","#0c4a6e"],
+   desc:"经典「半山半海」绿道，从盐田海鲜食街骑向大梅沙海滨公园，沿途观景平台与补给点齐全，可远眺盐田港。部分陡坡需推行，折叠车可从地铁盐田墟站直接进入。",
+   enDesc:"A classic ‘half mountain, half sea’ greenway from Yantian seafood street to Dameisha Beach Park, with viewing decks and supply points and views of Yantian port. Some steep sections require walking; folders can enter directly from Yantianxu metro station."},
+  {id:"6ad61eb24042004a0bc35844", name:"深圳湾滨海休闲骑行道", enName:"Shenzhen Bay Coastal Greenway", area:"南山区 · 深圳湾公园", enArea:"Nanshan · Shenzhen Bay Park", type:"official", diffKey:"beginner", km:"16 km", ele:"≈20 m", enSurf:"Coastal paved path", surf:"滨海铺装路", stars:"★", status:"open", statusText:"开放", enStatus:"Open", img:null, g:["#0284c7","#7dd3fc"],
+   desc:"从深圳湾公园沿海骑行至 K11 ECOAST，串联人才公园、女娲滨海公园等，一路海风与天际线。全程平坦、设施完善，适合亲子与入门，周末人多注意避让。",
+   enDesc:"Ride the coast from Shenzhen Bay Park to K11 ECOAST, linking Talent Park and Nüwa Coastal Park with sea breezes and skyline views. Flat and well-facilitated — great for families and beginners; yield to crowds on weekends."},
+  {id:"6ad61eb24042004a0bc35845", name:"大顶岭绿道 · 虹桥公园环线", enName:"Dadingling Greenway · Hongqiao Park Loop", area:"光明区", enArea:"Guangming", type:"official", diffKey:"intermediate", km:"10.4 km", ele:"≈180 m", enSurf:"Paved greenway", surf:"铺装绿道", stars:"★★", status:"caution", statusText:"仅工作日开放", enStatus:"Weekdays only", img:null, g:["#b91c1c","#7f1d1d"],
+   desc:"光明小镇标志环线：红色空中虹桥与悬桥、探桥、浮桥串联田园山林，连续爬坡有强度。注意周末与节假日禁止骑行，桥体台阶需推行一小段。",
+   enDesc:"Guangming’s signature loop: the red sky Hongqiao bridge links suspension, exploration and floating bridges through fields and forest, with sustained climbing. No riding on weekends or holidays; a short stair section must be walked."},
+  {id:"6ad61eb24042004a0bc35846", name:"三洲田绿道爬坡线", enName:"Sanzantian Greenway Climb", area:"盐田区 / 坪山区 · 三洲田", enArea:"Yantian / Pingshan · Sanzantian", type:"climb", diffKey:"advanced", km:"20 km", ele:"≈450 m", enSurf:"Mountain road + greenway", surf:"盘山公路+绿道", stars:"★★★", status:"open", statusText:"开放", enStatus:"Open", img:null, g:["#4d7c0f","#365314"],
+   desc:"深圳经典爬坡练兵线，累计爬升约 450 米，串联谭仙公庙与庚子革命首义雕塑公园，天气好时可俯瞰东部华侨城峡谷与梅沙尖。补给点少，务必带足水。",
+   enDesc:"Shenzhen’s classic climb: ~450 m gain linking Tanxian Temple and the Gengzi Revolution sculpture park, with views over OCT Valley and Meisha Peak on clear days. Few supply points — carry plenty of water."},
+  {id:"6ad61eb24042004a0bc35847", name:"梅林山—银湖山郊野径穿越", enName:"Meilin–Yinhu Mountain Traverse", area:"福田区 / 罗湖区", enArea:"Futian / Luohu", type:"wild", diffKey:"advanced", km:"18–22 km", ele:"≈380 m", enSurf:"Stone path / dirt", surf:"石板路 / 土路", stars:"★★★", status:"caution", statusText:"部分路段受管控", enStatus:"Some sections restricted", img:"./assets/img/hero.jpg", g:["#7c2d12","#431407"],
+   desc:"被低估的山林穿越线：梅林水库出发翻山脊线入银湖山，同瞰福田 CBD 与银湖谷地。石板路与碎石颠簸感强，雨季湿滑。郊野径以现场标识为准，禁骑路段务必推行。",
+   enDesc:"An underrated forest traverse: from Meilin Reservoir over the ridge into Yinhu Mountain, taking in both Futian CBD and the Yinhu valley. Rocky paths are rough and slippery in rain. Follow on-site signs and walk where riding is banned."},
+  {id:"6ad61eb24042004a0bc35848", name:"凤凰山绿道环线", enName:"Fenghuang Mountain Greenway Loop", area:"宝安区 · 福永街道", enArea:"Bao’an · Fuyong", type:"official", diffKey:"intermediate", km:"9 km", ele:"≈160 m", enSurf:"Gravel + greenway", surf:"沙石 + 绿道", stars:"★★", status:"open", statusText:"开放", enStatus:"Open", img:null, g:["#a16207","#713f12"],
+   desc:"前半爬坡、后半放坡的 9 公里环线，途经凤凰古寺与客家古村。凤凰山绿道曾办山地车全国挑战赛，后山沙石缓坡是 XC 练控车的传统场地。",
+   enDesc:"A 9 km loop — climb first, descend second — past Fenghuang Ancient Temple and a Hakka village. It hosted a national MTB challenge; the rear gravel slope is a traditional XC bike-control training spot."},
+  {id:"6ad61eb24042004a0bc35849", name:"银湖山绿道（南门—北门）", enName:"Yinhu Mountain Greenway (South–North Gate)", area:"罗湖区 / 龙岗区", enArea:"Luohu / Longgang", type:"official", diffKey:"intermediate", km:"11 km", ele:"≈270 m", enSurf:"Paved greenway", surf:"铺装绿道", stars:"★★", status:"open", statusText:"开放", enStatus:"Open", img:null, g:["#166534","#14532d"],
+   desc:"依山而建的 11 公里绿道，缓坡与急转陡坡交替，多个观景平台可俯瞰平安金融中心等地标。部分砂石路段建议使用山地车，注意刹车性能。",
+   enDesc:"An 11 km hillside greenway alternating gentle climbs and sharp steep turns, with viewing decks over landmarks such as the Ping An Finance Centre. A mountain bike is recommended on gravel sections — watch your brakes."}
 ];
-const DIFF_LABEL = {beginner:"入门", intermediate:"进阶", advanced:"高级", expert:"专家"};
+
+const DIFF_LABEL = T.diff;
 const CHIPS = [
-  {k:"all", label:"全部"},
-  {k:"official", label:"官方骑行道"},
-  {k:"wild", label:"山林野径"},
-  {k:"climb", label:"爬坡拉练"},
-  {k:"beginner", label:"新手友好"},
-  {k:"advanced", label:"有挑战"},
+  {k:"all", label:T.chips.all}, {k:"official", label:T.chips.official}, {k:"wild", label:T.chips.wild},
+  {k:"climb", label:T.chips.climb}, {k:"beginner", label:T.chips.beginner}, {k:"advanced", label:T.chips.advanced}
 ];
 let active = "all";
 const chipsEl = document.getElementById("chips");
@@ -451,22 +547,41 @@ function renderGrid(){
   TRAILS.filter(match).forEach(t=>{
     const el = document.createElement("article");
     el.className = "trail";
+    const name = IS_EN ? t.enName : t.name;
+    const area = IS_EN ? t.enArea : t.area;
+    const surf = IS_EN ? t.enSurf : t.surf;
+    const statusText = IS_EN ? t.enStatus : t.statusText;
+    const desc = IS_EN ? t.enDesc : t.desc;
     const off = "★★★★★".length - t.stars.length;
     el.innerHTML =
       '<div class="ph" style="--g1:'+t.g[0]+';--g2:'+t.g[1]+'">' +
-        (t.img ? '<img src="'+t.img+'" alt="'+t.name+'" loading="lazy"/>' : '<div class="glyph">🚵</div>') +
+        (t.img ? '<img src="'+t.img+'" alt="'+name+'" loading="lazy"/>' : '<div class="glyph">🚵</div>') +
       '</div>' +
       '<div class="body">' +
-        '<h3>'+t.name+'</h3>' +
-        '<div class="area">'+t.area+' · '+DIFF_LABEL[t.diffKey]+'</div>' +
-        '<div class="meta"><span><b>'+t.km+'</b></span><span>爬升 <b>'+t.ele+'</b></span><span>'+t.surf+'</span><span class="stars">'+t.stars+'<span class="off">'+"☆".repeat(Math.max(0,5-t.stars.length))+'</span></span></div>' +
-        '<p class="desc">'+t.desc+'</p>' +
-        '<div class="foot"><span class="pill '+t.status+'">'+t.statusText+'</span><a class="go" href="'+SITE+'#/trails/'+t.id+'">查看详情 →</a></div>' +
+        '<h3>'+name+'</h3>' +
+        '<div class="area">'+area+' · '+DIFF_LABEL[t.diffKey]+'</div>' +
+        '<div class="meta"><span><b>'+t.km+'</b></span><span>'+T.climb+' <b>'+t.ele+'</b></span><span>'+surf+'</span><span class="stars">'+t.stars+'<span class="off">'+"☆".repeat(Math.max(0,5-t.stars.length))+'</span></span></div>' +
+        '<p class="desc">'+desc+'</p>' +
+        '<div class="foot"><span class="pill '+t.status+'">'+statusText+'</span><a class="go" href="'+SITE+'#/trails/'+t.id+'">'+T.viewDetail+'</a></div>' +
       '</div>';
     gridEl.appendChild(el);
   });
 }
-renderChips(); renderGrid();
+
+function renderLists(){
+  var gear = document.getElementById('gearList');
+  gear.innerHTML = T.gearItems.map(function(x,i){ return '<li'+(i>=6?' class="opt"':'')+'>'+x+'</li>'; }).join('');
+  var eti = document.getElementById('etiList');
+  eti.innerHTML = T.etiItems.map(function(x){ return '<li>'+x+'</li>'; }).join('');
+  var src = document.getElementById('srcList');
+  src.innerHTML = T.sources.map(function(x){ return '<li>'+x+'</li>'; }).join('');
+  var dh = document.getElementById('dhlist');
+  dh.innerHTML = T.dhData.map(function(d){
+    return '<div class="dh"><h4>'+d[0]+'</h4><div class="loc">'+d[1]+'</div><p>'+d[2]+'</p><div class="types">'+d[3].split(',').map(function(x){return '<i>'+x+'</i>';}).join('')+'</div></div>';
+  }).join('');
+}
+
+renderChips(); renderGrid(); renderLists();
 </script>
 </body>
 </html>
